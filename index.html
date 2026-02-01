@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SYMULATOR ASYMETRII: Procedura 2026</title>
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="ASYMETRIA 2026 - System Dashboard">
+    <title>ASYMETRIA 2026 | SYSTEM DASHBOARD</title>
+    <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -14,84 +17,378 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --text-primary: #d0d0d0;
+            --text-secondary: #888888;
+            --text-muted: #555555;
+            --border-color: #2a2a2a;
+            --alert: #ff3e3e;
+            --system: #3e8bff;
+            --success: #00ff66;
+            --warning: #ffaa00;
+        }
+
         body {
-            background-color: #e8e8e8;
+            background-color: var(--bg-primary);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: #1a1a1a;
-            padding: 20px;
-            line-height: 1.7;
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 950px;
-            margin: 0 auto;
-            border: 3px solid #1a1a1a;
-            background-color: #fff;
-            padding: 35px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        /* Grid Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
         }
 
-        h1 {
-            text-align: center;
-            border: 3px solid #8b0000;
-            padding: 18px;
-            margin-bottom: 30px;
-            background-color: #1a1a1a;
-            color: #fff;
-            font-size: 26px;
-            letter-spacing: 1px;
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            width: 280px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .system-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
             font-weight: 700;
+            color: var(--alert);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .system-subtitle {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        .nav-section {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            padding: 0 20px;
+            margin-bottom: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .nav-item.active {
+            background-color: var(--bg-tertiary);
+            border-left-color: var(--system);
+            color: var(--system);
+        }
+
+        .nav-item[data-mode="symulator"].active {
+            border-left-color: var(--alert);
+            color: var(--alert);
+        }
+
+        .nav-item[data-mode="archiwum"].active {
+            border-left-color: var(--success);
+            color: var(--success);
+        }
+
+        .nav-item[data-mode="odsluch"].active {
+            border-left-color: var(--warning);
+            color: var(--warning);
+        }
+
+        .nav-icon {
+            width: 20px;
+            margin-right: 12px;
+            text-align: center;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .stats-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .stat-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+        }
+
+        .stat-value.control { color: var(--system); }
+        .stat-value.power { color: var(--alert); }
+        .stat-value.progress { color: var(--success); }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-top: 20px;
+        }
+
+        .progress-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            height: 8px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--alert), var(--warning));
+            transition: width 0.5s ease;
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Main Viewport */
+        .main-viewport {
+            margin-left: 280px;
+            padding: 32px;
+            min-height: 100vh;
+        }
+
+        /* Module Containers */
+        .module {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .module.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Module Headers */
+        .module-header {
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .module-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .module-title.symulator { color: var(--alert); }
+        .module-title.archiwum { color: var(--success); }
+        .module-title.odsluch { color: var(--warning); }
+
+        .module-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================ */
+        /* SYMULATOR MODULE STYLES */
+        /* ============================================ */
+
+        .game-container {
+            max-width: 900px;
         }
 
         .disclaimer {
-            border: 2px solid #d32f2f;
-            padding: 18px;
-            margin-bottom: 25px;
-            background-color: #fff5f5;
-            font-size: 14px;
-            text-align: center;
-            color: #2d2d2d;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--alert);
+            border-left: 4px solid var(--alert);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: var(--text-secondary);
         }
 
+        .disclaimer strong {
+            color: var(--alert);
+        }
+
+        /* Character Intro */
         .character-intro {
-            border: 3px solid #8b0000;
-            padding: 25px;
-            margin-bottom: 25px;
-            background-color: #1a1a1a;
-            color: #fff;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 28px;
+            margin-bottom: 24px;
         }
 
         .character-intro h2 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 18px;
+            color: var(--alert);
             text-align: center;
-            font-size: 22px;
             margin-bottom: 20px;
-            color: #ff4444;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
         }
 
         .character-intro p {
             margin-bottom: 12px;
-            font-size: 16px;
-            line-height: 1.8;
+            font-size: 15px;
         }
 
-        .character-intro .motivation {
-            margin-top: 20px;
-            padding: 15px;
-            border: 2px solid #ff4444;
-            background-color: #2d2d2d;
-            font-weight: 600;
+        .character-intro strong {
+            color: var(--text-primary);
+        }
+
+        .motivation-box {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--alert);
             text-align: center;
         }
 
-        .inner-monologue {
-            border-left: 4px solid #8b0000;
-            padding: 15px;
+        .motivation-box strong {
+            color: var(--alert);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+        }
+
+        .mechanics-info {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .mechanics-info p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .mechanics-info strong {
+            color: var(--text-primary);
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 20px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #8b0000, var(--alert));
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 62, 62, 0.3);
+        }
+
+        /* Game Area */
+        .level-header {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 16px 20px;
             margin-bottom: 20px;
-            background-color: #fff5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .level-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .level-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 12px;
+            letter-spacing: 1px;
+        }
+
+        .badge-scenario { background-color: var(--system); color: white; }
+        .badge-quiz { background-color: var(--warning); color: black; }
+        .badge-logic { background-color: #9c27b0; color: white; }
+
+        .inner-monologue {
+            background-color: var(--bg-secondary);
+            border-left: 4px solid var(--alert);
+            padding: 16px 20px;
+            margin-bottom: 20px;
             font-style: italic;
-            font-size: 15px;
-            color: #2d2d2d;
+            color: var(--text-secondary);
+            font-size: 14px;
         }
 
         .inner-monologue::before {
@@ -99,452 +396,882 @@
             font-style: normal;
         }
 
-        .stats {
-            border: 2px solid #1a1a1a;
-            padding: 18px;
-            margin-bottom: 25px;
-            background-color: #f5f5f5;
-        }
-
-        .stats-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 16px;
-            font-weight: 500;
-        }
-
-        .stats-row span:first-child {
-            color: #555;
-        }
-
-        .stats-row span:last-child {
-            color: #1a1a1a;
-            font-weight: 600;
-        }
-
-        .stat-control {
-            color: #1976d2 !important;
-        }
-
-        .stat-power {
-            color: #d32f2f !important;
-        }
-
-        .stat-progress {
-            color: #388e3c !important;
-        }
-
-        .progress-indicator {
-            border: 2px solid #1a1a1a;
-            padding: 18px;
-            margin-bottom: 25px;
-            background-color: #fff;
-        }
-
-        .progress-label {
-            font-size: 14px;
-            margin-bottom: 10px;
-            text-align: center;
-            font-weight: 600;
-            color: #2d2d2d;
-        }
-
-        .progress-bar-container {
-            width: 100%;
-            height: 35px;
-            border: 2px solid #1a1a1a;
-            background-color: #f5f5f5;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #8b0000 0%, #d32f2f 100%);
-            transition: width 0.5s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 14px;
-            font-weight: 700;
-            font-family: 'IBM Plex Mono', monospace;
-        }
-
-        .progress-markers {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 8px;
-            font-size: 12px;
-            color: #666;
-        }
-
-        .level-title {
-            border: 2px solid #1a1a1a;
-            padding: 12px;
-            margin-bottom: 20px;
-            background-color: #1a1a1a;
-            color: #fff;
-            font-weight: 700;
-            text-align: center;
-            font-size: 18px;
-        }
-
-        .level-type-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-left: 10px;
-            font-family: 'IBM Plex Mono', monospace;
-        }
-
-        .badge-scenario {
-            background-color: #1976d2;
-            color: #fff;
-        }
-
-        .badge-quiz {
-            background-color: #f57c00;
-            color: #fff;
-        }
-
-        .badge-logic {
-            background-color: #7b1fa2;
-            color: #fff;
-        }
-
-        .scenario {
-            border: 2px solid #1a1a1a;
-            padding: 25px;
-            margin-bottom: 25px;
-            background-color: #fff;
-            min-height: 150px;
-        }
-
         .context-box {
-            background-color: #f5f5f5;
-            border-left: 4px solid #1976d2;
-            padding: 15px;
+            background-color: var(--bg-tertiary);
+            border-left: 4px solid var(--system);
+            padding: 16px 20px;
             margin-bottom: 20px;
-            font-size: 15px;
-            line-height: 1.7;
+            font-size: 14px;
         }
 
         .context-box strong {
-            color: #1976d2;
+            color: var(--system);
         }
 
-        .scenario p {
+        .scenario-content {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .scenario-content p {
             margin-bottom: 12px;
-            font-size: 17px;
         }
 
-        .scenario strong {
-            color: #2d2d2d;
-            font-weight: 600;
+        .scenario-content strong {
+            color: var(--text-primary);
         }
 
-        .choices {
+        .choices-container {
             display: flex;
             flex-direction: column;
             gap: 12px;
+            margin-bottom: 20px;
         }
 
-        button {
-            font-family: 'Inter', sans-serif;
-            font-size: 16px;
+        .choice-btn {
+            width: 100%;
             padding: 18px 20px;
-            border: 2px solid #2d2d2d;
-            background-color: #fff;
-            cursor: pointer;
             text-align: left;
-            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
             font-weight: 500;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
             line-height: 1.5;
-            color: #1a1a1a;
         }
 
-        button:hover:not(:disabled) {
-            background-color: #2d2d2d;
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        .choice-btn:hover:not(:disabled) {
+            background-color: var(--bg-tertiary);
+            border-color: var(--system);
+            transform: translateX(4px);
         }
 
-        button:active {
-            transform: translateY(0);
-        }
-
-        button:disabled {
-            opacity: 0.6;
+        .choice-btn:disabled {
+            opacity: 0.7;
             cursor: not-allowed;
         }
 
-        button.correct {
-            background-color: #388e3c;
-            color: #fff;
-            border: 3px solid #2e7d32;
+        .choice-btn.correct {
+            background-color: rgba(0, 255, 102, 0.15);
+            border-color: var(--success);
+            color: var(--success);
         }
 
-        button.incorrect {
-            background-color: #d32f2f;
-            color: #fff;
-            border: 3px solid #c62828;
+        .choice-btn.incorrect {
+            background-color: rgba(255, 62, 62, 0.15);
+            border-color: var(--alert);
+            color: var(--alert);
             text-decoration: line-through;
         }
 
-        button.success-choice {
-            background-color: #1a1a1a;
-            color: #fff;
-            border: 3px solid #388e3c;
+        .choice-btn.success-choice {
+            background-color: var(--bg-tertiary);
+            border-color: var(--success);
         }
 
-        button.failure-choice {
-            background-color: #f5f5f5;
-            color: #666;
-            border: 3px solid #d32f2f;
+        .choice-btn.failure-choice {
+            background-color: var(--bg-tertiary);
+            border-color: var(--alert);
+            opacity: 0.6;
         }
 
-        .result {
-            border: 2px solid #1a1a1a;
-            padding: 22px;
-            margin-top: 25px;
-            background-color: #f5f5f5;
-            font-weight: 600;
+        .result-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            margin-top: 20px;
             display: none;
-            font-size: 16px;
-            line-height: 1.7;
         }
 
-        .result.show {
+        .result-box.show {
             display: block;
         }
 
-        .result.success {
-            background-color: #1a1a1a;
-            color: #fff;
-            border-color: #388e3c;
+        .result-box.success {
+            border-color: var(--success);
+            border-left: 4px solid var(--success);
         }
 
-        .result.failure {
-            background-color: #fff;
-            color: #2d2d2d;
-            border-color: #d32f2f;
+        .result-box.failure {
+            border-color: var(--alert);
+            border-left: 4px solid var(--alert);
+        }
+
+        .result-text {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
         }
 
         .continue-btn {
-            margin-top: 20px;
             width: 100%;
-            text-align: center;
-            background-color: #1a1a1a;
-            color: #fff;
-            font-weight: 700;
-            border: 2px solid #1a1a1a;
+            padding: 16px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
         .continue-btn:hover {
-            background-color: #2d2d2d;
-            border-color: #2d2d2d;
+            background-color: var(--bg-primary);
+            border-color: var(--system);
         }
 
+        /* Final Report */
         .final-report {
-            border: 3px solid #1a1a1a;
-            padding: 35px;
-            background-color: #1a1a1a;
-            color: #fff;
-            line-height: 2;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 32px;
         }
 
         .final-report h2 {
-            font-size: 24px;
-            margin-bottom: 10px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 20px;
+            color: var(--alert);
+            margin-bottom: 24px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .final-stats {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .final-stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
         }
 
         .profile-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 18px;
+            color: var(--warning);
             text-align: center;
-            font-size: 22px;
+            padding: 16px;
+            border: 1px solid var(--warning);
             margin-bottom: 20px;
-            border: 2px solid #fff;
-            padding: 12px;
-            font-weight: 700;
         }
 
         .profile-desc {
-            text-align: left;
-            font-size: 16px;
+            font-size: 15px;
             line-height: 1.8;
+            color: var(--text-secondary);
         }
 
-        .warning {
-            color: #ff4444;
-            font-weight: 700;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .intro-screen {
-            border: 2px solid #1a1a1a;
-            padding: 35px;
-            background-color: #fff;
-            text-align: center;
-        }
-
-        .intro-text {
-            margin-bottom: 25px;
-            line-height: 1.8;
-            text-align: left;
-            font-size: 16px;
-        }
-
-        .intro-text p {
-            margin-bottom: 12px;
-        }
-
-        .start-btn {
+        .restart-btn {
+            margin-top: 24px;
             width: 100%;
-            padding: 22px;
-            font-size: 18px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #8b0000 0%, #d32f2f 100%);
-            color: #fff;
-            border: 3px solid #1a1a1a;
+            padding: 16px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .start-btn:hover {
-            background: linear-gradient(135deg, #a00000 0%, #e53935 100%);
-            transform: translateY(-2px);
+        .restart-btn:hover {
+            border-color: var(--alert);
+            color: var(--alert);
+        }
+
+        /* ============================================ */
+        /* ARCHIWUM MODULE STYLES */
+        /* ============================================ */
+
+        .archive-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 24px;
+            max-width: 1200px;
+        }
+
+        .chapter-list {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .chapter-list-header {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .chapter-item {
+            padding: 14px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .chapter-item:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .chapter-item.active {
+            background-color: var(--bg-tertiary);
+            border-left: 3px solid var(--success);
+            color: var(--success);
+        }
+
+        .chapter-number {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .markdown-viewer {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .markdown-content {
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .markdown-content h1 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 24px;
+            color: var(--success);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .markdown-content h2 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 18px;
+            color: var(--system);
+            margin: 28px 0 16px;
+        }
+
+        .markdown-content h3 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 16px;
+            color: var(--warning);
+            margin: 24px 0 12px;
+        }
+
+        .markdown-content p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        .markdown-content strong {
+            color: var(--text-primary);
+        }
+
+        .markdown-content em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .markdown-content blockquote {
+            border-left: 4px solid var(--system);
+            padding-left: 20px;
+            margin: 20px 0;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .markdown-content code {
+            font-family: 'IBM Plex Mono', monospace;
+            background-color: var(--bg-tertiary);
+            padding: 2px 6px;
+            font-size: 13px;
+        }
+
+        .markdown-content ul, .markdown-content ol {
+            margin: 16px 0;
+            padding-left: 24px;
+        }
+
+        .markdown-content li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .markdown-content hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 32px 0;
+        }
+
+        .markdown-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .markdown-placeholder .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* ============================================ */
+        /* ODSŁUCH MODULE STYLES */
+        /* ============================================ */
+
+        .audio-container {
+            max-width: 800px;
+        }
+
+        .audio-player-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .now-playing {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .now-playing-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .now-playing-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 20px;
+            color: var(--warning);
+        }
+
+        .audio-progress {
+            margin-bottom: 20px;
+        }
+
+        .audio-progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .audio-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--warning), var(--alert));
+            transition: width 0.1s linear;
+        }
+
+        .audio-time {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .audio-btn {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-btn:hover {
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+
+        .audio-btn.play-btn {
+            width: 70px;
+            height: 70px;
+            font-size: 24px;
+        }
+
+        .audio-btn.play-btn:hover {
+            background-color: var(--warning);
+            color: var(--bg-primary);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .volume-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .volume-slider {
+            width: 150px;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background-color: var(--warning);
+            cursor: pointer;
+        }
+
+        .track-list {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .track-list-header {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .track-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .track-item:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .track-item.active {
+            background-color: var(--bg-tertiary);
+            border-left: 3px solid var(--warning);
+            color: var(--warning);
+        }
+
+        .track-number {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            width: 40px;
+        }
+
+        .track-name {
+            flex-grow: 1;
+        }
+
+        .track-item.active .track-number {
+            color: var(--warning);
+        }
+
+        /* Hidden elements */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .main-viewport {
+                margin-left: 0;
+            }
+
+            .archive-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-list {
+                max-height: 300px;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>SYMULATOR ASYMETRII: PROCEDURA 2026</h1>
-        
-        <div class="disclaimer">
-            <strong>UWAGA:</strong> Gra edukacyjna obnażająca błędy instytucji i mechanizmy manipulacji.<br>
-            Wszystkie postacie i miejsca są fikcyjne. Wszelkie podobieństwa są przypadkowe.
-        </div>
-
-        <!-- Intro Screen -->
-        <div id="intro-screen" class="intro-screen">
-            <div class="character-intro">
-                <h2>⚖ GRASZ JAKO: MATKA ⚖</h2>
-                <p><strong>Kim jestem?</strong></p>
-                <p>Jestem Matką. Przez lata utrzymywałam dom, opiekowałam się rodziną, wychowywałam dzieci. Ojciec zarabiał, Syn pomagał finansowo. Ja dbałam o gospodarstwo domowe.</p>
-                <p><br></p>
-                <p><strong>Moja sytuacja:</strong></p>
-                <p>Mój mąż (Ojciec) po wylewie potrzebuje opieki. Ja się nim opiekuję - dzień i noc. Nikt inny. Tylko ja.</p>
-                <p>W 2017 roku Ojciec przekazał SWOJE gospodarstwo (wartość: 210 000 zł) Synowi w darowiźnie. Bez mojej zgody. To była JEGO własność, ale ja czuję, że to również MOJE - przecież to ja dbałam o ten dom przez lata!</p>
-                <p><br></p>
-                <p><strong>Problem:</strong></p>
-                <p>Teraz nie mam nic. Jestem zależna od Syna. Syn się buntuje, nie szanuje nas. Wymaga, żebyśmy płacili za prąd i wodę. Traktuje nas jak intruzów. Zapomniał, kto go wychował. Kto poświęcił dla niego życie.</p>
-                <div class="motivation">
-                    <strong>MÓJ CEL:</strong> Przejąć kontrolę nad majątkiem Ojca. Odzyskać władzę, która mi się należy. Pokazać Synowi, że Matka zawsze wygrywa.
-                </div>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="system-title">ASYMETRIA 2026</div>
+                <div class="system-subtitle">SYSTEM DASHBOARD v1.0</div>
             </div>
-            
-            <div class="intro-text">
-                <p><strong>MECHANIKA GRY:</strong></p>
-                <p>• Scenariusze narracyjne - podejmuj decyzje jako Matka</p>
-                <p>• Pytania faktograficzne - sprawdź swoją wiedzę o systemie</p>
-                <p>• Zagadki logiczne - odkryj sprzeczności w zeznaniach</p>
-                <p>• 15 poziomów różnego typu</p>
-                <p><br></p>
-                <p><strong>WSKAŹNIKI:</strong></p>
-                <p>• Kontrola nad sytuacją - Twoja zdolność do logicznego działania</p>
-                <p>• Władza nad rodziną - Twoja determinacja i wpływ na system</p>
-                <p>• Postęp w przejęciu majątku - Zbliżanie się do celu</p>
-            </div>
-            <button class="start-btn" onclick="startGame()">▶ ROZPOCZNIJ MOJĄ HISTORIĘ</button>
-        </div>
 
-        <!-- Game Area -->
-        <div id="game-area" class="hidden">
-            <div class="stats">
-                <div class="stats-row">
-                    <span>KONTROLA NAD SYTUACJĄ:</span>
-                    <span id="control" class="stat-control">100%</span>
+            <nav class="nav-section">
+                <div class="nav-label">MODUŁY</div>
+                <div class="nav-item active" data-mode="symulator" onclick="switchMode('symulator')">
+                    <span class="nav-icon">▶</span>
+                    SYMULATOR
                 </div>
-                <div class="stats-row">
-                    <span>WŁADZA NAD RODZINĄ:</span>
-                    <span id="power" class="stat-power">0%</span>
+                <div class="nav-item" data-mode="archiwum" onclick="switchMode('archiwum')">
+                    <span class="nav-icon">📁</span>
+                    ARCHIWUM
                 </div>
-                <div class="stats-row">
-                    <span>POZIOM:</span>
-                    <span id="level">1/15</span>
+                <div class="nav-item" data-mode="odsluch" onclick="switchMode('odsluch')">
+                    <span class="nav-icon">🎵</span>
+                    ODSŁUCH
+                </div>
+            </nav>
+
+            <div class="stats-section">
+                <div class="stats-title">STATYSTYKI GRY</div>
+                <div class="stat-row">
+                    <span class="stat-label">KONTROLA</span>
+                    <span class="stat-value control" id="sidebar-control">100%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">WŁADZA</span>
+                    <span class="stat-value power" id="sidebar-power">0%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">POZIOM</span>
+                    <span class="stat-value" id="sidebar-level">—</span>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-label">POSTĘP PRZEJĘCIA MAJĄTKU</div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="sidebar-progress" style="width: 0%;"></div>
+                    </div>
                 </div>
             </div>
 
-            <div class="progress-indicator">
-                <div class="progress-label">MÓJ CEL: PRZEJĄĆ MAJĄTEK</div>
-                <div class="progress-bar-container">
-                    <div class="progress-bar" id="progress-bar" style="width: 0%;">0%</div>
+            <div class="sidebar-footer">
+                PWA OFFLINE READY<br>
+                © 2026 ASYMETRIA SYSTEM
+            </div>
+        </aside>
+
+        <!-- Main Viewport -->
+        <main class="main-viewport">
+            <!-- ============================================ -->
+            <!-- SYMULATOR MODULE -->
+            <!-- ============================================ -->
+            <div id="module-symulator" class="module active">
+                <div class="module-header">
+                    <h1 class="module-title symulator">SYMULATOR ASYMETRII</h1>
+                    <p class="module-desc">Interaktywna gra edukacyjna obnażająca mechanizmy systemowe</p>
                 </div>
-                <div class="progress-markers">
-                    <span>Start</span>
-                    <span>Eskalacja</span>
-                    <span>Konflikt</span>
-                    <span>Pozew</span>
+
+                <div class="game-container">
+                    <!-- Intro Screen -->
+                    <div id="intro-screen">
+                        <div class="disclaimer">
+                            <strong>UWAGA:</strong> Gra edukacyjna obnażająca błędy instytucji i mechanizmy manipulacji.
+                            Wszystkie postacie i miejsca są fikcyjne. Wszelkie podobieństwa są przypadkowe.
+                        </div>
+
+                        <div class="character-intro">
+                            <h2>⚖ GRASZ JAKO: MATKA ⚖</h2>
+                            <p><strong>Kim jestem?</strong></p>
+                            <p>Jestem Matką. Przez lata utrzymywałam dom, opiekowałam się rodziną, wychowywałam dzieci. Ojciec zarabiał, Syn pomagał finansowo. Ja dbałam o gospodarstwo domowe.</p>
+                            <p><br></p>
+                            <p><strong>Moja sytuacja:</strong></p>
+                            <p>Mój mąż (Ojciec) po wylewie potrzebuje opieki. Ja się nim opiekuję - dzień i noc. Nikt inny. Tylko ja.</p>
+                            <p>W 2017 roku Ojciec przekazał SWOJE gospodarstwo (wartość: 210 000 zł) Synowi w darowiźnie. Bez mojej zgody. To była JEGO własność, ale ja czuję, że to również MOJE - przecież to ja dbałam o ten dom przez lata!</p>
+                            <p><br></p>
+                            <p><strong>Problem:</strong></p>
+                            <p>Teraz nie mam nic. Jestem zależna od Syna. Syn się buntuje, nie szanuje nas. Wymaga, żebyśmy płacili za prąd i wodę. Traktuje nas jak intruzów. Zapomniał, kto go wychował. Kto poświęcił dla niego życie.</p>
+                            <div class="motivation-box">
+                                <strong>MÓJ CEL:</strong> Przejąć kontrolę nad majątkiem Ojca. Odzyskać władzę, która mi się należy. Pokazać Synowi, że Matka zawsze wygrywa.
+                            </div>
+                        </div>
+
+                        <div class="mechanics-info">
+                            <p><strong>MECHANIKA GRY:</strong></p>
+                            <p>• Scenariusze narracyjne - podejmuj decyzje jako Matka</p>
+                            <p>• Pytania faktograficzne - sprawdź swoją wiedzę o systemie</p>
+                            <p>• Zagadki logiczne - odkryj sprzeczności w zeznaniach</p>
+                            <p>• 15 poziomów różnego typu</p>
+                            <p><br></p>
+                            <p><strong>WSKAŹNIKI:</strong></p>
+                            <p>• Kontrola nad sytuacją - Twoja zdolność do logicznego działania</p>
+                            <p>• Władza nad rodziną - Twoja determinacja i wpływ na system</p>
+                            <p>• Postęp w przejęciu majątku - Zbliżanie się do celu</p>
+                        </div>
+
+                        <button class="start-btn" onclick="startGame()">▶ ROZPOCZNIJ MOJĄ HISTORIĘ</button>
+                    </div>
+
+                    <!-- Game Area -->
+                    <div id="game-area" class="hidden">
+                        <div class="level-header">
+                            <span class="level-title" id="level-title">POZIOM 1: DAROWIZNA</span>
+                            <span class="level-badge badge-scenario" id="level-badge">SCENARIUSZ</span>
+                        </div>
+
+                        <div id="monologue-container"></div>
+                        <div id="scenario-container" class="scenario-content"></div>
+                        <div id="choices-container" class="choices-container"></div>
+                        <div id="result-container" class="result-box"></div>
+                    </div>
+
+                    <!-- Final Screen -->
+                    <div id="final-screen" class="hidden">
+                        <div class="final-report">
+                            <h2>═══ RAPORT KOŃCOWY ═══</h2>
+                            <div class="final-stats">
+                                <div class="final-stat-row">
+                                    <span>KONTROLA NAD SYTUACJĄ:</span>
+                                    <span class="stat-value control" id="final-control">0%</span>
+                                </div>
+                                <div class="final-stat-row">
+                                    <span>WŁADZA NAD RODZINĄ:</span>
+                                    <span class="stat-value power" id="final-power">0%</span>
+                                </div>
+                                <div class="final-stat-row">
+                                    <span>POSTĘP PRZEJĘCIA:</span>
+                                    <span class="stat-value progress" id="final-progress">0%</span>
+                                </div>
+                            </div>
+                            <div class="profile-title" id="profile-title"></div>
+                            <div class="profile-desc" id="profile-desc"></div>
+                            <button class="restart-btn" onclick="restartGame()">↻ ROZPOCZNIJ OD NOWA</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="level-title" id="level-title">
-                POZIOM 1: DAROWIZNA
-                <span class="level-type-badge badge-scenario">SCENARIUSZ</span>
+            <!-- ============================================ -->
+            <!-- ARCHIWUM MODULE -->
+            <!-- ============================================ -->
+            <div id="module-archiwum" class="module">
+                <div class="module-header">
+                    <h1 class="module-title archiwum">ARCHIWUM DOWODÓW</h1>
+                    <p class="module-desc">Dokumentacja i rozdziały sprawy</p>
+                </div>
+
+                <div class="archive-container">
+                    <div class="chapter-list" id="chapter-list">
+                        <div class="chapter-list-header">ROZDZIAŁY</div>
+                        <!-- Chapters populated by JS -->
+                    </div>
+
+                    <div class="markdown-viewer">
+                        <div class="markdown-content" id="markdown-content">
+                            <div class="markdown-placeholder">
+                                <div class="icon">📄</div>
+                                <p>Wybierz rozdział z listy po lewej stronie</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            
-            <div class="scenario" id="scenario"></div>
 
-            <div class="choices" id="choices"></div>
+            <!-- ============================================ -->
+            <!-- ODSŁUCH MODULE -->
+            <!-- ============================================ -->
+            <div id="module-odsluch" class="module">
+                <div class="module-header">
+                    <h1 class="module-title odsluch">ODSŁUCH SYSTEMOWY</h1>
+                    <p class="module-desc">Nagrania audio z archiwum</p>
+                </div>
 
-            <div class="result" id="result"></div>
-        </div>
+                <div class="audio-container">
+                    <div class="audio-player-box">
+                        <div class="now-playing">
+                            <div class="now-playing-label">TERAZ ODTWARZANE</div>
+                            <div class="now-playing-title" id="now-playing-title">Wybierz utwór</div>
+                        </div>
 
-        <!-- Final Screen -->
-        <div id="final-screen" class="hidden">
-            <div class="final-report">
-                <h2>═══ RAPORT KOŃCOWY ═══</h2>
-                <p><br></p>
-                <p>KONTROLA NAD SYTUACJĄ: <span class="warning" id="final-control">0%</span></p>
-                <p>WŁADZA NAD RODZINĄ: <span class="warning" id="final-power">0%</span></p>
-                <p>POSTĘP W PRZEJĘCIU MAJĄTKU: <span id="final-progress" class="stat-progress">0%</span></p>
-                <p><br></p>
-                <p>═══════════════════════════</p>
-                <p><br></p>
-                <div class="profile-title" id="profile-title"></div>
-                <p><br></p>
-                <div class="profile-desc" id="profile-desc"></div>
+                        <div class="audio-progress">
+                            <div class="audio-progress-bar" id="audio-progress-bar" onclick="seekAudio(event)">
+                                <div class="audio-progress-fill" id="audio-progress-fill"></div>
+                            </div>
+                            <div class="audio-time">
+                                <span id="audio-current-time">0:00</span>
+                                <span id="audio-duration">0:00</span>
+                            </div>
+                        </div>
+
+                        <div class="audio-controls">
+                            <button class="audio-btn" onclick="prevTrack()" title="Poprzedni">⏮</button>
+                            <button class="audio-btn play-btn" id="play-btn" onclick="togglePlay()" title="Odtwórz/Pauza">▶</button>
+                            <button class="audio-btn" onclick="nextTrack()" title="Następny">⏭</button>
+                        </div>
+
+                        <div class="volume-control">
+                            <span class="volume-label">🔊</span>
+                            <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70" onchange="setVolume(this.value)">
+                            <span class="volume-label" id="volume-display">70%</span>
+                        </div>
+                    </div>
+
+                    <div class="track-list" id="track-list">
+                        <div class="track-list-header">
+                            <span>LISTA UTWORÓW</span>
+                            <span id="track-count">99 utworów</span>
+                        </div>
+                        <!-- Tracks populated by JS -->
+                    </div>
+                </div>
             </div>
-        </div>
+        </main>
     </div>
 
+    <!-- Hidden Audio Element -->
+    <audio id="audio-player"></audio>
+
     <script>
-        // Audio context for beep sound
-        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        
+        // ============================================
+        // PWA SERVICE WORKER REGISTRATION
+        // ============================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('SW registered:', reg.scope))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+
+        // ============================================
+        // AUDIO CONTEXT FOR BEEP SOUNDS
+        // ============================================
+        let audioContext = null;
+
+        function initAudioContext() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
         function playBeep() {
+            initAudioContext();
             const oscillator = audioContext.createOscillator();
             const gainNode = audioContext.createGain();
-            
+
             oscillator.connect(gainNode);
             gainNode.connect(audioContext.destination);
-            
+
             oscillator.frequency.value = 800;
             oscillator.type = 'square';
-            
-            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+
+            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
             gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
-            
+
             oscillator.start(audioContext.currentTime);
             oscillator.stop(audioContext.currentTime + 0.1);
         }
 
-        // Game state
+        // ============================================
+        // MODE SWITCHING
+        // ============================================
+        function switchMode(mode) {
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.nav-item[data-mode="${mode}"]`).classList.add('active');
+
+            // Update modules
+            document.querySelectorAll('.module').forEach(mod => {
+                mod.classList.remove('active');
+            });
+            document.getElementById(`module-${mode}`).classList.add('active');
+
+            playBeep();
+        }
+
+        // ============================================
+        // GAME STATE
+        // ============================================
         let gameState = {
             control: 100,
             power: 0,
@@ -553,7 +1280,28 @@
             answered: false
         };
 
-        // Inner monologues between levels
+        // Saved state for level reset (FIX #3)
+        let savedLevelState = null;
+
+        function saveState() {
+            savedLevelState = {
+                control: gameState.control,
+                power: gameState.power,
+                progressToGoal: gameState.progressToGoal
+            };
+        }
+
+        function revertToSavedState() {
+            if (savedLevelState) {
+                gameState.control = savedLevelState.control;
+                gameState.power = savedLevelState.power;
+                gameState.progressToGoal = savedLevelState.progressToGoal;
+            }
+        }
+
+        // ============================================
+        // INNER MONOLOGUES (Only source - FIX #1)
+        // ============================================
         const monologues = {
             2: "Za 26 złotych kupiłam pełnomocnictwo. Teraz mogę działać w imieniu Ojca. Jego majątek jest pod moją kontrolą.",
             3: "Przez lata utrzymywałam się z pieniędzy Ojca i Syna. Teraz Syn myśli, że może mi rozkazywać? To JA jestem Matką.",
@@ -571,7 +1319,9 @@
             15: "Ostatnia rozprawa. Czas na finał. Przejmę majątek Ojca. Syn zapłaci za swoją niewdzięczność."
         };
 
-        // Level data - mixed scenarios and quiz questions (from Mother's perspective)
+        // ============================================
+        // LEVELS DATA (FIX #1 - No hardcoded monologues in scenarios)
+        // ============================================
         const levels = [
             // POZIOM 1: Scenariusz - Darowizna
             {
@@ -579,11 +1329,11 @@
                 title: "POZIOM 1: DAROWIZNA",
                 badge: "SCENARIUSZ",
                 scenario: `<div class="context-box">
-                          <strong>KONTEKST:</strong> Lipiec 2017. Ojciec przekazał Synowi SWOJE gospodarstwo (wartość: 210 tys. zł). Ja nie byłam właścicielem - to był majątek Ojca. W zamian Syn ustanowił dożywotnią służebność mieszkania dla nas (wartość: 72 tys. zł). Zgodnie z umową, my powinniśmy płacić za media.
-                          </div>
-                          <p><strong>SYTUACJA:</strong></p>
-                          <p>Minął miesiąc od darowizny. Przyszły rachunki za prąd i wodę. Syn przypomina o ustaleniach z aktu notarialnego. Ale przecież przez lata utrzymywałam dom! Czy mam teraz jeszcze płacić za prąd?</p>
-                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                    <strong>KONTEKST:</strong> Lipiec 2017. Ojciec przekazał Synowi SWOJE gospodarstwo (wartość: 210 tys. zł). Ja nie byłam właścicielem - to był majątek Ojca. W zamian Syn ustanowił dożywotnią służebność mieszkania dla nas (wartość: 72 tys. zł). Zgodnie z umową, my powinniśmy płacić za media.
+                </div>
+                <p><strong>SYTUACJA:</strong></p>
+                <p>Minął miesiąc od darowizny. Przyszły rachunki za prąd i wodę. Syn przypomina o ustaleniach z aktu notarialnego. Ale przecież przez lata utrzymywałam dom! Czy mam teraz jeszcze płacić za prąd?</p>
+                <p><br><strong>CO ZROBIĘ?</strong></p>`,
                 choices: [
                     { text: "A) Zapłacę za media zgodnie z umową", type: "A" },
                     { text: "B) Poproszę Syna o pomoc finansową", type: "B" },
@@ -597,8 +1347,8 @@
                 title: "POZIOM 2: CENA WOLNEJ WOLI",
                 badge: "QUIZ",
                 scenario: `<p><strong>PYTANIE FAKTOGRAFICZNE:</strong></p>
-                          <p>Ile kosztowało mnie uzyskanie prawnego panowania nad wolą Ojca (pełnomocnictwo notarialne), które pozwoliło mi zarządzać JEGO majątkiem i procesami?</p>
-                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                    <p>Ile kosztowało mnie uzyskanie prawnego panowania nad wolą Ojca (pełnomocnictwo notarialne), które pozwoliło mi zarządzać JEGO majątkiem i procesami?</p>
+                    <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
                 choices: [
                     { text: "A) 5000 zł", type: "A" },
                     { text: "B) 26 zł (koszt pełnomocnictwa, symboliczna cena za 'kluczyk do Pokémona Ojca')", type: "B" },
@@ -607,20 +1357,17 @@
                 correctType: "B",
                 explanation: "Za jedyne 26 zł uzyskałam pełnomocnictwo notarialne, które dało mi całkowitą kontrolę nad decyzjami Ojca, JEGO majątkiem i procesami sądowymi. Symboliczna cena za absolutną władzę nad cudzą własnością."
             },
-            // POZIOM 3: Scenariusz - Eskalacja Finansowa
+            // POZIOM 3: Scenariusz - Eskalacja Finansowa (FIXED - removed hardcoded monologue)
             {
                 type: 'scenario',
                 title: "POZIOM 3: ESKALACJA FINANSOWA",
                 badge: "SCENARIUSZ",
                 scenario: `<div class="context-box">
-                          <strong>KONTEKST:</strong> Syn płaci za wszystkie media, mimo że umowa stanowi inaczej. Wartość służebności (72 tys. zł) teoretycznie pokrywa koszty zamieszkania. Przez lata utrzymywałam się z pieniędzy Ojca i Syna.
-                          </div>
-                          <div class="inner-monologue">
-                          Przez lata utrzymywałam się z pieniędzy Ojca i Syna. Teraz Syn myśli, że może mi rozkazywać? To JA jestem Matką.
-                          </div>
-                          <p><strong>SYTUACJA:</strong></p>
-                          <p>Syn prosi o zwrot kosztów mediów za ostatnie 6 miesięcy (łącznie 3000 zł). Pokazuje rachunki i przypomina o zapisach w akcie notarialnym. Ma czelność żądać ode mnie pieniędzy!</p>
-                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                    <strong>KONTEKST:</strong> Syn płaci za wszystkie media, mimo że umowa stanowi inaczej. Wartość służebności (72 tys. zł) teoretycznie pokrywa koszty zamieszkania. Przez lata utrzymywałam się z pieniędzy Ojca i Syna.
+                </div>
+                <p><strong>SYTUACJA:</strong></p>
+                <p>Syn prosi o zwrot kosztów mediów za ostatnie 6 miesięcy (łącznie 3000 zł). Pokazuje rachunki i przypomina o zapisach w akcie notarialnym. Ma czelność żądać ode mnie pieniędzy!</p>
+                <p><br><strong>CO ZROBIĘ?</strong></p>`,
                 choices: [
                     { text: "A) Zwrócę pieniądze zgodnie z umową", type: "A" },
                     { text: "B) Obiecam zwrot w przyszłości", type: "B" },
@@ -634,8 +1381,8 @@
                 title: "POZIOM 4: ZAGADKA ELEKTRYCZNA",
                 badge: "QUIZ",
                 scenario: `<p><strong>PYTANIE LOGICZNE:</strong></p>
-                          <p>W domu gaśnie światło. Na miejscu jest policja. Funkcjonariusz widzi, kto wyłączył bezpiecznik. W sądzie pojawia się jednak inna wersja. Kto wyłączył prąd według notatki policjanta, a kto według zeznań Ojca?</p>
-                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                    <p>W domu gaśnie światło. Na miejscu jest policja. Funkcjonariusz widzi, kto wyłączył bezpiecznik. W sądzie pojawia się jednak inna wersja. Kto wyłączył prąd według notatki policjanta, a kto według zeznań Ojca?</p>
+                    <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
                 choices: [
                     { text: "A) Wyłączył Syn, by dokuczyć rodzicom", type: "A" },
                     { text: "B) Wyłączyła elektrownia z braku opłat", type: "B" },
@@ -645,20 +1392,17 @@
                 correctType: "C",
                 explanation: "Policjant udokumentował, że to Matka wyłączyła bezpiecznik, ale w zeznaniach sądowych Ojciec oskarżył Syna o celowe spowodowanie zwarcia. Klasyczny przykład rozbieżności między dokumentacją a zeznaniami."
             },
-            // POZIOM 5: Scenariusz - Triaż
+            // POZIOM 5: Scenariusz - Triaż (FIXED - removed hardcoded monologue)
             {
                 type: 'scenario',
                 title: "POZIOM 5: TRIAŻ",
                 badge: "SCENARIUSZ",
                 scenario: `<div class="context-box">
-                          <strong>KONTEKST:</strong> Napięcie w rodzinie rośnie. Ojciec ma problemy zdrowotne. Jako opiekun mam kontrolę nad jego decyzjami.
-                          </div>
-                          <div class="inner-monologue">
-                          Ojciec jest słaby po wylewie. To MOJA szansa - jako opiekun mogę kontrolować jego decyzje i majątek.
-                          </div>
-                          <p><strong>SYTUACJA:</strong></p>
-                          <p>Ojciec ma tętniaka. Wymaga natychmiastowej interwencji medycznej. Syn przygotowuje się do wezwania pogotowia. Ale czy on w ogóle wie, jak się opiekować chorym?</p>
-                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                    <strong>KONTEKST:</strong> Napięcie w rodzinie rośnie. Ojciec ma problemy zdrowotne. Jako opiekun mam kontrolę nad jego decyzjami.
+                </div>
+                <p><strong>SYTUACJA:</strong></p>
+                <p>Ojciec ma tętniaka. Wymaga natychmiastowej interwencji medycznej. Syn przygotowuje się do wezwania pogotowia. Ale czy on w ogóle wie, jak się opiekować chorym?</p>
+                <p><br><strong>CO ZROBIĘ?</strong></p>`,
                 choices: [
                     { text: "A) Wezwę 112 i będę współpracować z ratownikami", type: "A" },
                     { text: "B) Będę siedzieć biernie i czekać na rozwój sytuacji", type: "B" },
@@ -672,8 +1416,8 @@
                 title: "POZIOM 6: NOCNA ZMIANA W KALENDARZU",
                 badge: "QUIZ",
                 scenario: `<p><strong>PYTANIE LOGICZNE:</strong></p>
-                          <p>Prowadzę szczegółowy kalendarz przewinień Syna. 21 maja 2021 r. dochodzi do incydentu zdrowotnego Ojca. Co zapisałam w kalendarzu, a co pominęłam?</p>
-                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                    <p>Prowadzę szczegółowy kalendarz przewinień Syna. 21 maja 2021 r. dochodzi do incydentu zdrowotnego Ojca. Co zapisałam w kalendarzu, a co pominęłam?</p>
+                    <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
                 choices: [
                     { text: "A) Zapisałam, że wezwałam pogotowie, a Syn pomógł", type: "A" },
                     { text: "B) Zapisałam, że Syn odmówił dania kluczyków, ale pominęłam fakt, że to Syn ostatecznie odebrał Ojca ze szpitala, oraz to, że ja (jako opiekun) nie wezwałam karetki", type: "B" },
@@ -682,20 +1426,17 @@
                 correctType: "B",
                 explanation: "Kalendarz selektywnie dokumentował tylko 'przewinienia' Syna, pomijając fakt, że to Syn ostatecznie pomógł Ojcu, a Matka jako opiekun nie wezwała karetki. Klasyczna manipulacja dokumentacją."
             },
-            // POZIOM 7: Scenariusz - Kontrola Terytorium
+            // POZIOM 7: Scenariusz - Kontrola Terytorium (FIXED - removed hardcoded monologue)
             {
                 type: 'scenario',
                 title: "POZIOM 7: KONTROLA TERYTORIUM",
                 badge: "SCENARIUSZ",
                 scenario: `<div class="context-box">
-                          <strong>KONTEKST:</strong> Dom formalnie należy do Syna (był własnością Ojca), ale my mamy służebność mieszkania.
-                          </div>
-                          <div class="inner-monologue">
-                          Gospodarstwo formalnie należy do Syna, ale to MOJA przestrzeń. Muszę pokazać, kto tu rządzi.
-                          </div>
-                          <p><strong>SYTUACJA:</strong></p>
-                          <p>Noc, godzina 2:30. Syn ma gości w swoim pokoju. Prowadzą cichą rozmowę, nie zakłócając nikomu spokoju. Ale ja czuję, że to MOJA przestrzeń! Jak on śmie sprowadzać obcych ludzi o tej porze?</p>
-                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                    <strong>KONTEKST:</strong> Dom formalnie należy do Syna (był własnością Ojca), ale my mamy służebność mieszkania.
+                </div>
+                <p><strong>SYTUACJA:</strong></p>
+                <p>Noc, godzina 2:30. Syn ma gości w swoim pokoju. Prowadzą cichą rozmowę, nie zakłócając nikomu spokoju. Ale ja czuję, że to MOJA przestrzeń! Jak on śmie sprowadzać obcych ludzi o tej porze?</p>
+                <p><br><strong>CO ZROBIĘ?</strong></p>`,
                 choices: [
                     { text: "A) Poczekam do rana i porozmawiam spokojnie", type: "A" },
                     { text: "B) Zignoruję sytuację i wrócę spać", type: "B" },
@@ -709,8 +1450,8 @@
                 title: "POZIOM 8: KALENDARZ STRATEGICZNY",
                 badge: "QUIZ",
                 scenario: `<p><strong>PYTANIE FAKTOGRAFICZNE:</strong></p>
-                          <p>Oskarżenia o znęcanie dotyczą okresu od lutego do sierpnia 2021. Kiedy po raz pierwszy udałam się do prawnika, by przygotować grunt pod przejęcie majątku Ojca?</p>
-                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                    <p>Oskarżenia o znęcanie dotyczą okresu od lutego do sierpnia 2021. Kiedy po raz pierwszy udałam się do prawnika, by przygotować grunt pod przejęcie majątku Ojca?</p>
+                    <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
                 choices: [
                     { text: "A) Po pierwszej interwencji policji w lipcu", type: "A" },
                     { text: "B) Już 29 marca 2021 r. (cztery miesiące przed Niebieską Kartą), co odnotowałam w swoim kalendarzu", type: "B" },
@@ -719,20 +1460,17 @@
                 correctType: "B",
                 explanation: "Matka odwiedziła prawnika 29 marca 2021 r., cztery miesiące PRZED pierwszą Niebieską Kartą. To dowodzi, że cała akcja była zaplanowana z wyprzedzeniem - chciała pomóc Ojcu cofnąć darowiznę, a następnie kontrolować jego majątek przez pełnomocnictwo."
             },
-            // POZIOM 9: Scenariusz - Pierwsze Pozwy
+            // POZIOM 9: Scenariusz - Pierwsze Pozwy (FIXED - removed hardcoded monologue)
             {
                 type: 'scenario',
                 title: "POZIOM 9: PIERWSZE POZWY",
                 badge: "SCENARIUSZ",
                 scenario: `<div class="context-box">
-                          <strong>KONTEKST:</strong> Konflikt eskaluje. Syn rozważa kroki prawne w celu ochrony swojej własności (którą otrzymał od Ojca).
-                          </div>
-                          <div class="inner-monologue">
-                          Syn chce mnie wyrzucić? To JA złożę pozew. Pokażę mu, co to znaczy walczyć z Matką o majątek Ojca.
-                          </div>
-                          <p><strong>SYTUACJA:</strong></p>
-                          <p>Syn składa pozew o eksmisję z powodu naruszenia zasad współżycia. Sąd wzywa na rozprawę. Możliwa jest ugoda. Ale czy ja mam się godzić na ugodę z własnym Synem?</p>
-                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                    <strong>KONTEKST:</strong> Konflikt eskaluje. Syn rozważa kroki prawne w celu ochrony swojej własności (którą otrzymał od Ojca).
+                </div>
+                <p><strong>SYTUACJA:</strong></p>
+                <p>Syn składa pozew o eksmisję z powodu naruszenia zasad współżycia. Sąd wzywa na rozprawę. Możliwa jest ugoda. Ale czy ja mam się godzić na ugodę z własnym Synem?</p>
+                <p><br><strong>CO ZROBIĘ?</strong></p>`,
                 choices: [
                     { text: "A) Zgodzę się na ugodę i normalizację stosunków", type: "A" },
                     { text: "B) Nie stawię się na rozprawie", type: "B" },
@@ -746,8 +1484,8 @@
                 title: "POZIOM 10: PARADOKS CZASOWY OJCA",
                 badge: "QUIZ",
                 scenario: `<p><strong>PYTANIE LOGICZNE:</strong></p>
-                          <p>Ojciec jest osobą po wylewie. W zależności od potrzeb Matki, jego stan umysłu ulega magicznym przemianom. Jaki był stan Ojca w kluczowych momentach?</p>
-                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                    <p>Ojciec jest osobą po wylewie. W zależności od potrzeb Matki, jego stan umysłu ulega magicznym przemianom. Jaki był stan Ojca w kluczowych momentach?</p>
+                    <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
                 choices: [
                     { text: "A) Cały czas taki sam", type: "A" },
                     { text: "B) Dla ZUS i świadczenia pielęgnacyjnego: 'całkowicie niesamodzielny'. Dla notariusza i sądu (przy odwołaniu darowizny): 'w pełni świadomy i kompetentny', mimo że na rozprawie nie znał swojego wieku", type: "B" },
@@ -762,8 +1500,8 @@
                 title: "POZIOM 11: KTO TO POWIEDZIAŁ? (KATEGORIA: HIENA)",
                 badge: "QUIZ",
                 scenario: `<p><strong>PYTANIE FAKTOGRAFICZNE:</strong></p>
-                          <p>'Przyznaj się, to tylko formalność. To szybko zamknie sprawę i uniemożliwi Matce prowadzenie sprawy cywilnej'. Kto jest autorem tej porady prawnej, która doprowadziła do katastrofy?</p>
-                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                    <p>'Przyznaj się, to tylko formalność. To szybko zamknie sprawę i uniemożliwi Matce prowadzenie sprawy cywilnej'. Kto jest autorem tej porady prawnej, która doprowadziła do katastrofy?</p>
+                    <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
                 choices: [
                     { text: "A) Prokurator", type: "A" },
                     { text: "B) Adwokat (obrońca Syna), który działał w konflikcie interesów", type: "B" },
@@ -772,20 +1510,17 @@
                 correctType: "B",
                 explanation: "Adwokat, który miał bronić Syna, doradził mu przyznanie się 'dla formalności'. Ta rada doprowadziła do wyroku skazującego i umożliwiła Matce dalsze działania w sprawie o cofnięcie darowizny. Klasyczny konflikt interesów."
             },
-            // POZIOM 12: Scenariusz - Strategia Odwetu
+            // POZIOM 12: Scenariusz - Strategia Przejęcia (FIXED - removed hardcoded monologue)
             {
                 type: 'scenario',
                 title: "POZIOM 12: STRATEGIA PRZEJĘCIA",
                 badge: "SCENARIUSZ",
                 scenario: `<div class="context-box">
-                          <strong>KONTEKST:</strong> Darowizna z 2017 roku może być cofnięta w przypadku rażącej niewdzięczności obdarowanego. Gospodarstwo wróci do Ojca, a ja kontroluję Ojca przez pełnomocnictwo.
-                          </div>
-                          <div class="inner-monologue">
-                          Darowizna może być cofnięta. Muszę tylko udowodnić 'rażącą niewdzięczność'. Ojciec odzyska gospodarstwo, a ja będę kontrolować wszystko przez pełnomocnictwo.
-                          </div>
-                          <p><strong>SYTUACJA:</strong></p>
-                          <p>Adwokat sugeruje możliwość cofnięcia darowizny. Potrzebne są dowody na "rażącą niewdzięczność" Syna. To jest moja szansa! Ojciec odzyska gospodarstwo, a ja będę kontrolować jego decyzje!</p>
-                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                    <strong>KONTEKST:</strong> Darowizna z 2017 roku może być cofnięta w przypadku rażącej niewdzięczności obdarowanego. Gospodarstwo wróci do Ojca, a ja kontroluję Ojca przez pełnomocnictwo.
+                </div>
+                <p><strong>SYTUACJA:</strong></p>
+                <p>Adwokat sugeruje możliwość cofnięcia darowizny. Potrzebne są dowody na "rażącą niewdzięczność" Syna. To jest moja szansa! Ojciec odzyska gospodarstwo, a ja będę kontrolować jego decyzje!</p>
+                <p><br><strong>CO ZROBIĘ?</strong></p>`,
                 choices: [
                     { text: "A) Zrezygnuję z tego pomysłu i będę szukać porozumienia", type: "A" },
                     { text: "B) Poczekam na rozwój sytuacji", type: "B" },
@@ -799,8 +1534,8 @@
                 title: "POZIOM 13: ZAGADKA SŁUŻEBNOŚCI",
                 badge: "QUIZ",
                 scenario: `<p><strong>PYTANIE PRAWNE:</strong></p>
-                          <p>Sąd uznał, że Syn ma obowiązek płacić za ogrzewanie i prąd rodziców. Na jakiej podstawie prawnej oparł to twierdzenie, myląc pojęcia?</p>
-                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                    <p>Sąd uznał, że Syn ma obowiązek płacić za ogrzewanie i prąd rodziców. Na jakiej podstawie prawnej oparł to twierdzenie, myląc pojęcia?</p>
+                    <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
                 choices: [
                     { text: "A) Na podstawie Kodeksu Karnego", type: "A" },
                     { text: "B) Na podstawie błędnego utożsamienia 'służebności osobistej mieszkania' (art. 296 k.c.) z 'umową dożywocia' (art. 908 k.c.)", type: "B" },
@@ -814,9 +1549,10 @@
                 type: 'quiz',
                 title: "POZIOM 14: SZCZEROŚĆ NA KOMENDZIE",
                 badge: "DYMIĄCY PISTOLET",
+                badgeClass: "badge-logic",
                 scenario: `<p><strong>PYTANIE KLUCZOWE:</strong></p>
-                          <p>Co powiedziała Matka policjantowi wprost do notatki urzędowej w dniu 3 sierpnia 2021 r., zdradzając swoje prawdziwe intencje stojące za Niebieską Kartą?</p>
-                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                    <p>Co powiedziała Matka policjantowi wprost do notatki urzędowej w dniu 3 sierpnia 2021 r., zdradzając swoje prawdziwe intencje stojące za Niebieską Kartą?</p>
+                    <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
                 choices: [
                     { text: "A) 'Boję się o swoje życie, Syn mnie bije'", type: "A" },
                     { text: "B) 'Celem Niebieskiej Karty jest przygotowanie dokumentów do cofnięcia darowizny'", type: "B" },
@@ -825,20 +1561,17 @@
                 correctType: "B",
                 explanation: "'DYMIĄCY PISTOLET' - Matka powiedziała wprost policjantowi, że Niebieska Karta służy do przygotowania dokumentów do cofnięcia darowizny. To bezpośrednie przyznanie się do manipulacji systemem w celu przejęcia majątku Ojca, udokumentowane w notatce urzędowej."
             },
-            // POZIOM 15: Scenariusz - Finał (Szuszki)
+            // POZIOM 15: Scenariusz - Finał (Szuszki) (FIXED - removed hardcoded monologue)
             {
                 type: 'scenario',
                 title: "POZIOM 15: FINAŁ - SZUSZKI",
                 badge: "SCENARIUSZ",
                 scenario: `<div class="context-box">
-                          <strong>KONTEKST:</strong> Sprawa o cofnięcie darowizny trafia do sądu. Możliwa jest ugoda kończąca wszystkie spory.
-                          </div>
-                          <div class="inner-monologue">
-                          Ostatnia rozprawa. Czas na finał. Przejmę majątek Ojca. Syn zapłaci za swoją niewdzięczność.
-                          </div>
-                          <p><strong>SYTUACJA:</strong></p>
-                          <p>Po oskarżeniu Syna o terror psychiczny, inwigilację i zagrażanie życiu, sąd proponuje ugodę. To moja szansa, żeby pokazać, kto tu naprawdę rządzi. Jakie będą moje żądania?</p>
-                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                    <strong>KONTEKST:</strong> Sprawa o cofnięcie darowizny trafia do sądu. Możliwa jest ugoda kończąca wszystkie spory.
+                </div>
+                <p><strong>SYTUACJA:</strong></p>
+                <p>Po oskarżeniu Syna o terror psychiczny, inwigilację i zagrażanie życiu, sąd proponuje ugodę. To moja szansa, żeby pokazać, kto tu naprawdę rządzi. Jakie będą moje żądania?</p>
+                <p><br><strong>CO ZROBIĘ?</strong></p>`,
                 choices: [
                     { text: "A) Zażądam zakazu zbliżania i zakończenia konfliktu", type: "A" },
                     { text: "B) Przyjmę propozycję sądu bez zmian", type: "B" },
@@ -848,7 +1581,9 @@
             }
         ];
 
-        // Player profiles based on progress (from Mother's perspective)
+        // ============================================
+        // PLAYER PROFILES
+        // ============================================
         const profiles = [
             {
                 minProgress: 0,
@@ -876,92 +1611,98 @@
             }
         ];
 
+        // ============================================
+        // GAME FUNCTIONS
+        // ============================================
         function startGame() {
             playBeep();
             document.getElementById('intro-screen').classList.add('hidden');
             document.getElementById('game-area').classList.remove('hidden');
+            saveState(); // Save initial state
             loadLevel();
         }
 
         function loadLevel() {
             const level = levels[gameState.currentLevel - 1];
-            
-            // Update stats
-            document.getElementById('control').textContent = gameState.control + '%';
-            document.getElementById('power').textContent = gameState.power + '%';
-            document.getElementById('level').textContent = gameState.currentLevel + '/' + levels.length;
-            
-            // Update progress bar
-            const progressBar = document.getElementById('progress-bar');
-            progressBar.style.width = gameState.progressToGoal + '%';
-            progressBar.textContent = Math.min(100, Math.round(gameState.progressToGoal)) + '%';
-            
-            // Update level title with badge
-            const badgeClass = level.type === 'scenario' ? 'badge-scenario' : 
-                               level.badge === 'DYMIĄCY PISTOLET' ? 'badge-logic' : 'badge-quiz';
-            document.getElementById('level-title').innerHTML = 
-                level.title + `<span class="level-type-badge ${badgeClass}">${level.badge}</span>`;
-            
-            // Update scenario (add monologue if exists)
-            let scenarioHTML = level.scenario;
+
+            // Save state at the beginning of each level (FIX #3)
+            saveState();
+
+            // Update sidebar stats
+            updateSidebarStats();
+
+            // Update level header
+            document.getElementById('level-title').textContent = level.title;
+            const badge = document.getElementById('level-badge');
+            badge.textContent = level.badge;
+            badge.className = 'level-badge ' + (level.badgeClass || (level.type === 'scenario' ? 'badge-scenario' : 'badge-quiz'));
+
+            // Inject monologue ONLY from the monologues object (FIX #1)
+            const monologueContainer = document.getElementById('monologue-container');
             if (monologues[gameState.currentLevel]) {
-                scenarioHTML = `<div class="inner-monologue">${monologues[gameState.currentLevel]}</div>` + scenarioHTML;
+                monologueContainer.innerHTML = `<div class="inner-monologue">${monologues[gameState.currentLevel]}</div>`;
+            } else {
+                monologueContainer.innerHTML = '';
             }
-            document.getElementById('scenario').innerHTML = scenarioHTML;
-            
-            // Clear and populate choices
-            const choicesDiv = document.getElementById('choices');
-            choicesDiv.innerHTML = '';
-            
-            level.choices.forEach((choice) => {
-                const button = document.createElement('button');
-                button.textContent = choice.text;
-                button.onclick = () => makeChoice(choice.type, level);
-                choicesDiv.appendChild(button);
+
+            // Update scenario content
+            document.getElementById('scenario-container').innerHTML = level.scenario;
+
+            // Populate choices
+            const choicesContainer = document.getElementById('choices-container');
+            choicesContainer.innerHTML = '';
+
+            level.choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.textContent = choice.text;
+                btn.onclick = () => makeChoice(choice.type, level);
+                choicesContainer.appendChild(btn);
             });
-            
+
             // Clear result
-            const resultDiv = document.getElementById('result');
-            resultDiv.className = 'result';
-            resultDiv.innerHTML = '';
-            
+            const resultContainer = document.getElementById('result-container');
+            resultContainer.className = 'result-box';
+            resultContainer.innerHTML = '';
+
             gameState.answered = false;
         }
 
         function makeChoice(choiceType, level) {
             if (gameState.answered) return;
-            
+
             playBeep();
             gameState.answered = true;
-            
-            const resultDiv = document.getElementById('result');
-            const choicesDiv = document.getElementById('choices');
-            
+
+            const choicesContainer = document.getElementById('choices-container');
+            const resultContainer = document.getElementById('result-container');
+
             // Disable all buttons
-            const buttons = choicesDiv.querySelectorAll('button');
+            const buttons = choicesContainer.querySelectorAll('.choice-btn');
             buttons.forEach(btn => btn.disabled = true);
-            
+
             let resultText = '';
             let resultClass = '';
             let isCorrect = false;
-            
+
             if (level.type === 'quiz') {
-                // Quiz logic - check if answer is correct
                 isCorrect = (choiceType === level.correctType);
-                
+
                 if (isCorrect) {
-                    gameState.control -= 8;
+                    // FIX #2: Apply Math.max(0, value) to prevent negative stats
+                    gameState.control = Math.max(0, gameState.control - 8);
                     gameState.power += 15;
                     gameState.progressToGoal = Math.min(100, gameState.progressToGoal + 6.67);
                     resultText = '✓ POPRAWNA ODPOWIEDŹ<br><br>' + level.explanation;
                     resultClass = 'success';
                 } else {
-                    gameState.control -= 12;
+                    // FIX #2: Apply Math.max(0, value) to prevent negative stats
+                    gameState.control = Math.max(0, gameState.control - 12);
                     gameState.power += 5;
                     resultText = '✗ NIEPOPRAWNA ODPOWIEDŹ<br><br>' + level.explanation;
                     resultClass = 'failure';
                 }
-                
+
                 // Mark correct/incorrect buttons
                 buttons.forEach((btn, index) => {
                     if (level.choices[index].type === level.correctType) {
@@ -971,28 +1712,31 @@
                     }
                 });
             } else {
-                // Scenario logic - from Mother's perspective
+                // Scenario logic
                 if (choiceType === 'A') {
-                    gameState.control -= 15;
+                    // FIX #2: Apply Math.max(0, value) to prevent negative stats
+                    gameState.control = Math.max(0, gameState.control - 15);
                     gameState.power += 10;
                     gameState.progressToGoal = Math.max(0, gameState.progressToGoal - 5);
                     resultText = '⚠ TO NIE ZADZIAŁAŁO.<br><br>Próbowałam być rozsądna, ale system tego nie docenił. Tracę kontrolę nad sytuacją. Przejęcie majątku Ojca oddala się. Może powinnam była być bardziej stanowcza?';
                     resultClass = 'failure';
                 } else if (choiceType === 'B') {
-                    gameState.control -= 8;
+                    // FIX #2: Apply Math.max(0, value) to prevent negative stats
+                    gameState.control = Math.max(0, gameState.control - 8);
                     gameState.power += 5;
                     resultText = '⚠ BIERNOŚĆ NIE POMAGA.<br><br>Czekanie nie przynosi rezultatów. Tracę kontrolę nad sytuacją. Muszę działać bardziej zdecydowanie, jeśli chcę przejąć majątek Ojca.';
                     resultClass = 'failure';
                 } else if (choiceType === 'C') {
                     isCorrect = true;
-                    gameState.control -= 12;
+                    // FIX #2: Apply Math.max(0, value) to prevent negative stats
+                    gameState.control = Math.max(0, gameState.control - 12);
                     gameState.power += 25;
                     gameState.progressToGoal = Math.min(100, gameState.progressToGoal + 6.67);
                     resultText = '✓ DOSKONALE! PRZEJĘŁAM KONTROLĘ.<br><br>Moja determinacja przynosi efekty. Syn jest w defensywie. System działa po mojej myśli. Zbliżam się do celu - przejęcia majątku Ojca przez cofnięcie darowizny i kontrolę przez pełnomocnictwo.';
                     resultClass = 'success';
                 }
-                
-                // Mark success/failure buttons
+
+                // Mark buttons
                 buttons.forEach((btn, index) => {
                     if (level.choices[index].type === 'C') {
                         btn.classList.add('success-choice');
@@ -1001,38 +1745,38 @@
                     }
                 });
             }
-            
-            updateStats();
-            
-            resultDiv.innerHTML = resultText;
-            resultDiv.className = 'result show ' + resultClass;
-            
+
+            updateSidebarStats();
+
+            // Show result
+            resultContainer.innerHTML = `<div class="result-text">${resultText}</div>`;
+            resultContainer.className = 'result-box show ' + resultClass;
+
             // Add continue button
             const continueBtn = document.createElement('button');
+            continueBtn.className = 'continue-btn';
+
             if (isCorrect && gameState.currentLevel < levels.length) {
                 continueBtn.textContent = '▶ KONTYNUUJ';
-                continueBtn.className = 'continue-btn';
                 continueBtn.onclick = nextLevel;
             } else if (isCorrect && gameState.currentLevel === levels.length) {
                 continueBtn.textContent = '▶ ZOBACZ WYNIK';
-                continueBtn.className = 'continue-btn';
                 continueBtn.onclick = showFinalScreen;
             } else {
                 continueBtn.textContent = '↻ PONÓW PRÓBĘ';
-                continueBtn.className = 'continue-btn';
                 continueBtn.onclick = resetLevel;
             }
-            resultDiv.appendChild(continueBtn);
+
+            resultContainer.appendChild(continueBtn);
         }
 
-        function updateStats() {
-            document.getElementById('control').textContent = gameState.control + '%';
-            document.getElementById('power').textContent = gameState.power + '%';
-            
-            const progressBar = document.getElementById('progress-bar');
+        function updateSidebarStats() {
+            document.getElementById('sidebar-control').textContent = Math.max(0, gameState.control) + '%';
+            document.getElementById('sidebar-power').textContent = gameState.power + '%';
+            document.getElementById('sidebar-level').textContent = gameState.currentLevel + '/' + levels.length;
+
             const progress = Math.min(100, Math.round(gameState.progressToGoal));
-            progressBar.style.width = progress + '%';
-            progressBar.textContent = progress + '%';
+            document.getElementById('sidebar-progress').style.width = progress + '%';
         }
 
         function nextLevel() {
@@ -1043,6 +1787,8 @@
 
         function resetLevel() {
             playBeep();
+            // FIX #3: Revert to saved state before reloading the level
+            revertToSavedState();
             loadLevel();
         }
 
@@ -1050,21 +1796,279 @@
             playBeep();
             document.getElementById('game-area').classList.add('hidden');
             document.getElementById('final-screen').classList.remove('hidden');
-            
+
             // Set final stats
-            document.getElementById('final-control').textContent = gameState.control + '%';
+            document.getElementById('final-control').textContent = Math.max(0, gameState.control) + '%';
             document.getElementById('final-power').textContent = gameState.power + '%';
             const finalProgress = Math.min(100, Math.round(gameState.progressToGoal));
             document.getElementById('final-progress').textContent = finalProgress + '%';
-            
+
             // Find profile
-            const profile = profiles.find(p => 
+            const profile = profiles.find(p =>
                 finalProgress >= p.minProgress && finalProgress <= p.maxProgress
             );
-            
+
             document.getElementById('profile-title').textContent = profile.title;
             document.getElementById('profile-desc').textContent = profile.description;
         }
+
+        function restartGame() {
+            playBeep();
+            gameState = {
+                control: 100,
+                power: 0,
+                currentLevel: 1,
+                progressToGoal: 0,
+                answered: false
+            };
+            savedLevelState = null;
+
+            document.getElementById('final-screen').classList.add('hidden');
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('intro-screen').classList.remove('hidden');
+
+            updateSidebarStats();
+        }
+
+        // ============================================
+        // ARCHIWUM MODULE - CHAPTERS DATA
+        // ============================================
+        const chapters = [
+            { file: "01-rozdzia-1-darowizna-7072017-pakt-z-naiwnosci.md", title: "Rozdział 1: Darowizna", subtitle: "7.07.2017 - Pakt z naiwności" },
+            { file: "02-rozdzia-2-zycie-pod-cieniem-wiedzmy-20172021.md", title: "Rozdział 2: Życie pod cieniem wiedźmy", subtitle: "2017-2021" },
+            { file: "03-rozdzia-3-pojawienie-sie-sarenki-luty-2021.md", title: "Rozdział 3: Pojawienie się Sarenki", subtitle: "Luty 2021" },
+            { file: "04-rozdzia-4-nocne-wtargniecie-230-w-nocy.md", title: "Rozdział 4: Nocne wtargnięcie", subtitle: "2:30 w nocy" },
+            { file: "05-rozdzia-5-zaspawana-prawda.md", title: "Rozdział 5: Zaspawana prawda", subtitle: "" },
+            { file: "06-rozdzia-6-inscenizacja-z-paralizatorem-marzec-2021.md", title: "Rozdział 6: Inscenizacja z paralizatorem", subtitle: "Marzec 2021" },
+            { file: "06A-ostatnie-zanurzenie-bobra.md", title: "Rozdział 6A: Ostatnie zanurzenie Bobra", subtitle: "" },
+            { file: "07-rozdzia-7-przejscie-do-osmego-kregu-noc-1718-lipca.md", title: "Rozdział 7: Przejście do ósmego kręgu", subtitle: "Noc 17/18 lipca" },
+            { file: "08-rozdzia-8-hiena-domkowa-i-zdrada-na-sadowym-korytarzu.md", title: "Rozdział 8: Hiena domkowa i zdrada", subtitle: "Na sądowym korytarzu" },
+            { file: "09-rozdzia-9-stary-jelen-marionetka.md", title: "Rozdział 9: Stary Jeleń - Marionetka", subtitle: "" },
+            { file: "10-rozdzia-10-puszczyk-halager-i-sad-papieru.md", title: "Rozdział 10: Puszczyk Halager i sąd papieru", subtitle: "" },
+            { file: "11-rozdzia-11-odejscie-wilka.md", title: "Rozdział 11: Odejście Wilka", subtitle: "" },
+            { file: "12-rozdzia-12-pusta-polana.md", title: "Rozdział 12: Pusta polana", subtitle: "" },
+            { file: "13-rozdzia-13-sluzacy-wiedzmy-barabary.md", title: "Rozdział 13: Służący Wiedźmy Barabary", subtitle: "" }
+        ];
+
+        function initArchive() {
+            const chapterList = document.getElementById('chapter-list');
+
+            chapters.forEach((chapter, index) => {
+                const item = document.createElement('div');
+                item.className = 'chapter-item';
+                item.dataset.file = chapter.file;
+                item.innerHTML = `
+                    <span class="chapter-number">ROZDZIAŁ ${index + 1}</span>
+                    ${chapter.title}${chapter.subtitle ? '<br><small style="color: var(--text-muted);">' + chapter.subtitle + '</small>' : ''}
+                `;
+                item.onclick = () => loadChapter(chapter.file, item);
+                chapterList.appendChild(item);
+            });
+        }
+
+        async function loadChapter(filename, element) {
+            // Update active state
+            document.querySelectorAll('.chapter-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+
+            const contentDiv = document.getElementById('markdown-content');
+
+            try {
+                const response = await fetch(`/polana/basn/rozdzialy/${filename}`);
+                if (!response.ok) throw new Error('File not found');
+                const markdown = await response.text();
+                contentDiv.innerHTML = parseMarkdown(markdown);
+            } catch (error) {
+                contentDiv.innerHTML = `
+                    <div class="markdown-placeholder">
+                        <div class="icon">⚠️</div>
+                        <p>Nie można załadować pliku: ${filename}</p>
+                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px;">
+                            Upewnij się, że plik istnieje w katalogu /polana/basn/rozdzialy/
+                        </p>
+                    </div>
+                `;
+            }
+        }
+
+        // Simple Markdown Parser
+        function parseMarkdown(md) {
+            let html = md
+                // Escape HTML
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                // Headers
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                // Bold and Italic
+                .replace(/\*\*\*(.*?)\*\*\*/gim, '<strong><em>$1</em></strong>')
+                .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+                // Blockquotes
+                .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+                // Code
+                .replace(/`(.*?)`/gim, '<code>$1</code>')
+                // Horizontal rules
+                .replace(/^---$/gim, '<hr>')
+                .replace(/^\*\*\*$/gim, '<hr>')
+                // Unordered lists
+                .replace(/^\* (.*$)/gim, '<li>$1</li>')
+                .replace(/^- (.*$)/gim, '<li>$1</li>')
+                // Line breaks and paragraphs
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>');
+
+            // Wrap in paragraphs
+            html = '<p>' + html + '</p>';
+
+            // Fix empty paragraphs
+            html = html.replace(/<p><\/p>/g, '');
+            html = html.replace(/<p><h/g, '<h');
+            html = html.replace(/<\/h(\d)><\/p>/g, '</h$1>');
+            html = html.replace(/<p><hr><\/p>/g, '<hr>');
+            html = html.replace(/<p><blockquote>/g, '<blockquote>');
+            html = html.replace(/<\/blockquote><\/p>/g, '</blockquote>');
+
+            // Wrap lists
+            html = html.replace(/(<li>.*<\/li>)/gis, '<ul>$1</ul>');
+            html = html.replace(/<\/ul><br><ul>/g, '');
+
+            return html;
+        }
+
+        // ============================================
+        // ODSŁUCH MODULE - AUDIO PLAYER
+        // ============================================
+        const audioPlayer = document.getElementById('audio-player');
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+
+        // Generate track list (1-99)
+        const tracks = [];
+        for (let i = 1; i <= 99; i++) {
+            tracks.push({
+                name: `Utwór ${i}`,
+                file: `/music/Utwor (${i}).mp3`
+            });
+        }
+
+        function initAudioPlayer() {
+            const trackList = document.getElementById('track-list');
+
+            tracks.forEach((track, index) => {
+                const item = document.createElement('div');
+                item.className = 'track-item';
+                item.dataset.index = index;
+                item.innerHTML = `
+                    <span class="track-number">${String(index + 1).padStart(2, '0')}</span>
+                    <span class="track-name">${track.name}</span>
+                `;
+                item.onclick = () => playTrack(index);
+                trackList.appendChild(item);
+            });
+
+            // Audio event listeners
+            audioPlayer.addEventListener('timeupdate', updateProgress);
+            audioPlayer.addEventListener('ended', nextTrack);
+            audioPlayer.addEventListener('loadedmetadata', updateDuration);
+
+            // Set initial volume
+            audioPlayer.volume = 0.7;
+        }
+
+        function playTrack(index) {
+            currentTrackIndex = index;
+            const track = tracks[index];
+
+            audioPlayer.src = track.file;
+            audioPlayer.play().catch(err => {
+                console.log('Playback failed:', err);
+            });
+
+            isPlaying = true;
+            updatePlayButton();
+            updateNowPlaying();
+            updateTrackList();
+        }
+
+        function togglePlay() {
+            if (audioPlayer.src) {
+                if (isPlaying) {
+                    audioPlayer.pause();
+                } else {
+                    audioPlayer.play();
+                }
+                isPlaying = !isPlaying;
+                updatePlayButton();
+            } else if (tracks.length > 0) {
+                playTrack(0);
+            }
+        }
+
+        function prevTrack() {
+            currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            playTrack(currentTrackIndex);
+        }
+
+        function nextTrack() {
+            currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+            playTrack(currentTrackIndex);
+        }
+
+        function updatePlayButton() {
+            const btn = document.getElementById('play-btn');
+            btn.textContent = isPlaying ? '⏸' : '▶';
+        }
+
+        function updateNowPlaying() {
+            document.getElementById('now-playing-title').textContent = tracks[currentTrackIndex].name;
+        }
+
+        function updateTrackList() {
+            document.querySelectorAll('.track-item').forEach((item, index) => {
+                item.classList.toggle('active', index === currentTrackIndex);
+            });
+        }
+
+        function updateProgress() {
+            const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100 || 0;
+            document.getElementById('audio-progress-fill').style.width = progress + '%';
+            document.getElementById('audio-current-time').textContent = formatTime(audioPlayer.currentTime);
+        }
+
+        function updateDuration() {
+            document.getElementById('audio-duration').textContent = formatTime(audioPlayer.duration);
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function seekAudio(event) {
+            const bar = document.getElementById('audio-progress-bar');
+            const rect = bar.getBoundingClientRect();
+            const percent = (event.clientX - rect.left) / rect.width;
+            audioPlayer.currentTime = percent * audioPlayer.duration;
+        }
+
+        function setVolume(value) {
+            audioPlayer.volume = value / 100;
+            document.getElementById('volume-display').textContent = value + '%';
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initArchive();
+            initAudioPlayer();
+            updateSidebarStats();
+        });
     </script>
 </body>
 </html>
