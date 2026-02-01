@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SYMULATOR ASYMETRII: Procedura 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,766 +15,1056 @@
         }
 
         body {
-            background-color: #f0f0f0;
-            font-family: 'Courier New', Courier, monospace;
-            color: #000;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background-color: #e8e8e8;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a1a;
             padding: 20px;
+            line-height: 1.7;
         }
 
         .container {
-            max-width: 700px;
-            width: 100%;
-            border: 3px solid #000;
-            background: #fff;
-            box-shadow: 8px 8px 0 #000;
+            max-width: 950px;
+            margin: 0 auto;
+            border: 3px solid #1a1a1a;
+            background-color: #fff;
+            padding: 35px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
-        .header {
-            background: #000;
-            color: #f0f0f0;
-            padding: 15px;
+        h1 {
             text-align: center;
-            border-bottom: 3px solid #000;
-        }
-
-        .header h1 {
-            font-size: 18px;
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-        }
-
-        .header .subtitle {
-            font-size: 12px;
-            opacity: 0.8;
-        }
-
-        .stats-bar {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 15px;
-            border-bottom: 2px solid #000;
-            background: #e0e0e0;
-            font-size: 12px;
-        }
-
-        .stat {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .stat-label {
-            font-weight: bold;
-        }
-
-        .stat-value {
-            background: #000;
+            border: 3px solid #8b0000;
+            padding: 18px;
+            margin-bottom: 30px;
+            background-color: #1a1a1a;
             color: #fff;
-            padding: 2px 8px;
+            font-size: 26px;
+            letter-spacing: 1px;
+            font-weight: 700;
         }
 
-        .stat-value.critical {
-            background: #8b0000;
-            animation: blink 1s infinite;
+        .disclaimer {
+            border: 2px solid #d32f2f;
+            padding: 18px;
+            margin-bottom: 25px;
+            background-color: #fff5f5;
+            font-size: 14px;
+            text-align: center;
+            color: #2d2d2d;
         }
 
-        @keyframes blink {
-            50% { opacity: 0.5; }
+        .character-intro {
+            border: 3px solid #8b0000;
+            padding: 25px;
+            margin-bottom: 25px;
+            background-color: #1a1a1a;
+            color: #fff;
         }
 
-        .main-content {
-            padding: 20px;
-            min-height: 300px;
-        }
-
-        .level-indicator {
-            font-size: 11px;
-            color: #666;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px dashed #999;
-        }
-
-        .situation-title {
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            text-transform: uppercase;
+        .character-intro h2 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #ff4444;
             letter-spacing: 1px;
         }
 
-        .situation-desc {
-            line-height: 1.6;
-            margin-bottom: 25px;
+        .character-intro p {
+            margin-bottom: 12px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .character-intro .motivation {
+            margin-top: 20px;
             padding: 15px;
-            border: 1px solid #999;
-            background: #fafafa;
+            border: 2px solid #ff4444;
+            background-color: #2d2d2d;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .inner-monologue {
+            border-left: 4px solid #8b0000;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #fff5f5;
+            font-style: italic;
+            font-size: 15px;
+            color: #2d2d2d;
+        }
+
+        .inner-monologue::before {
+            content: "💭 ";
+            font-style: normal;
+        }
+
+        .stats {
+            border: 2px solid #1a1a1a;
+            padding: 18px;
+            margin-bottom: 25px;
+            background-color: #f5f5f5;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .stats-row span:first-child {
+            color: #555;
+        }
+
+        .stats-row span:last-child {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .stat-control {
+            color: #1976d2 !important;
+        }
+
+        .stat-power {
+            color: #d32f2f !important;
+        }
+
+        .stat-progress {
+            color: #388e3c !important;
+        }
+
+        .progress-indicator {
+            border: 2px solid #1a1a1a;
+            padding: 18px;
+            margin-bottom: 25px;
+            background-color: #fff;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #2d2d2d;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 35px;
+            border: 2px solid #1a1a1a;
+            background-color: #f5f5f5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #8b0000 0%, #d32f2f 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .progress-markers {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .level-title {
+            border: 2px solid #1a1a1a;
+            padding: 12px;
+            margin-bottom: 20px;
+            background-color: #1a1a1a;
+            color: #fff;
+            font-weight: 700;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .level-type-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .badge-scenario {
+            background-color: #1976d2;
+            color: #fff;
+        }
+
+        .badge-quiz {
+            background-color: #f57c00;
+            color: #fff;
+        }
+
+        .badge-logic {
+            background-color: #7b1fa2;
+            color: #fff;
+        }
+
+        .scenario {
+            border: 2px solid #1a1a1a;
+            padding: 25px;
+            margin-bottom: 25px;
+            background-color: #fff;
+            min-height: 150px;
+        }
+
+        .context-box {
+            background-color: #f5f5f5;
+            border-left: 4px solid #1976d2;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .context-box strong {
+            color: #1976d2;
+        }
+
+        .scenario p {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .scenario strong {
+            color: #2d2d2d;
+            font-weight: 600;
         }
 
         .choices {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .choice-btn {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 13px;
-            padding: 12px 15px;
-            border: 2px solid #000;
-            background: #fff;
+        button {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            padding: 18px 20px;
+            border: 2px solid #2d2d2d;
+            background-color: #fff;
             cursor: pointer;
             text-align: left;
-            transition: all 0.1s;
-        }
-
-        .choice-btn:hover {
-            background: #000;
-            color: #fff;
-        }
-
-        .choice-btn:active {
-            transform: translate(2px, 2px);
-        }
-
-        .choice-btn .choice-letter {
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .result-box {
-            padding: 20px;
-            margin-top: 20px;
-            border: 3px solid #000;
-            text-align: center;
-        }
-
-        .result-box.failure {
-            background: #ffe0e0;
-            border-color: #8b0000;
-        }
-
-        .result-box.success {
-            background: #e0ffe0;
-            border-color: #006400;
-        }
-
-        .result-box.neutral {
-            background: #fff3cd;
-            border-color: #856404;
-        }
-
-        .result-title {
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .result-text {
-            font-size: 12px;
+            transition: all 0.2s ease;
+            font-weight: 500;
             line-height: 1.5;
+            color: #1a1a1a;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #2d2d2d;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        button.correct {
+            background-color: #388e3c;
+            color: #fff;
+            border: 3px solid #2e7d32;
+        }
+
+        button.incorrect {
+            background-color: #d32f2f;
+            color: #fff;
+            border: 3px solid #c62828;
+            text-decoration: line-through;
+        }
+
+        button.success-choice {
+            background-color: #1a1a1a;
+            color: #fff;
+            border: 3px solid #388e3c;
+        }
+
+        button.failure-choice {
+            background-color: #f5f5f5;
+            color: #666;
+            border: 3px solid #d32f2f;
+        }
+
+        .result {
+            border: 2px solid #1a1a1a;
+            padding: 22px;
+            margin-top: 25px;
+            background-color: #f5f5f5;
+            font-weight: 600;
+            display: none;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.success {
+            background-color: #1a1a1a;
+            color: #fff;
+            border-color: #388e3c;
+        }
+
+        .result.failure {
+            background-color: #fff;
+            color: #2d2d2d;
+            border-color: #d32f2f;
         }
 
         .continue-btn {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 14px;
-            padding: 10px 30px;
             margin-top: 20px;
-            border: 2px solid #000;
-            background: #000;
+            width: 100%;
+            text-align: center;
+            background-color: #1a1a1a;
             color: #fff;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-weight: 700;
+            border: 2px solid #1a1a1a;
         }
 
         .continue-btn:hover {
-            background: #333;
-        }
-
-        .end-screen {
-            text-align: center;
-        }
-
-        .end-screen h2 {
-            font-size: 16px;
-            margin-bottom: 20px;
-            letter-spacing: 2px;
+            background-color: #2d2d2d;
+            border-color: #2d2d2d;
         }
 
         .final-report {
-            text-align: left;
-            padding: 20px;
-            border: 2px solid #000;
-            background: #fafafa;
-            margin-bottom: 20px;
-        }
-
-        .report-line {
-            margin-bottom: 8px;
-            font-size: 12px;
-        }
-
-        .report-line .label {
-            display: inline-block;
-            width: 120px;
-        }
-
-        .report-line .value {
-            font-weight: bold;
-        }
-
-        .report-line .value.critical {
-            color: #8b0000;
-        }
-
-        .report-line .value.high {
-            color: #006400;
-        }
-
-        .final-message {
-            padding: 15px;
-            background: #000;
+            border: 3px solid #1a1a1a;
+            padding: 35px;
+            background-color: #1a1a1a;
             color: #fff;
-            font-size: 13px;
-            line-height: 1.6;
-            margin-top: 20px;
+            line-height: 2;
         }
 
-        .start-screen {
+        .final-report h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .profile-title {
             text-align: center;
-        }
-
-        .start-screen .logo {
-            font-size: 14px;
-            margin-bottom: 30px;
-            line-height: 1.4;
-        }
-
-        .start-screen .warning {
-            font-size: 11px;
-            color: #666;
+            font-size: 22px;
             margin-bottom: 20px;
-            padding: 10px;
-            border: 1px dashed #999;
+            border: 2px solid #fff;
+            padding: 12px;
+            font-weight: 700;
         }
 
-        .start-btn {
-            font-family: 'Courier New', Courier, monospace;
+        .profile-desc {
+            text-align: left;
             font-size: 16px;
-            padding: 15px 50px;
-            border: 3px solid #000;
-            background: #fff;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            line-height: 1.8;
         }
 
-        .start-btn:hover {
-            background: #000;
-            color: #fff;
+        .warning {
+            color: #ff4444;
+            font-weight: 700;
         }
 
         .hidden {
             display: none;
         }
 
-        .footer {
-            padding: 10px;
-            border-top: 2px solid #000;
-            background: #e0e0e0;
-            font-size: 10px;
+        .intro-screen {
+            border: 2px solid #1a1a1a;
+            padding: 35px;
+            background-color: #fff;
             text-align: center;
-            color: #666;
         }
 
-        .glitch {
-            animation: glitch 0.3s infinite;
+        .intro-text {
+            margin-bottom: 25px;
+            line-height: 1.8;
+            text-align: left;
+            font-size: 16px;
         }
 
-        @keyframes glitch {
-            0% { transform: translate(0); }
-            20% { transform: translate(-2px, 2px); }
-            40% { transform: translate(-2px, -2px); }
-            60% { transform: translate(2px, 2px); }
-            80% { transform: translate(2px, -2px); }
-            100% { transform: translate(0); }
+        .intro-text p {
+            margin-bottom: 12px;
         }
 
-        .typing {
-            overflow: hidden;
-            white-space: nowrap;
-            animation: typing 2s steps(40, end);
+        .start-btn {
+            width: 100%;
+            padding: 22px;
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8b0000 0%, #d32f2f 100%);
+            color: #fff;
+            border: 3px solid #1a1a1a;
         }
 
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
+        .start-btn:hover {
+            background: linear-gradient(135deg, #a00000 0%, #e53935 100%);
+            transform: translateY(-2px);
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>SYMULATOR ASYMETRII</h1>
-            <div class="subtitle">Procedura 2026 | Wersja 1.0.0</div>
+        <h1>SYMULATOR ASYMETRII: PROCEDURA 2026</h1>
+        
+        <div class="disclaimer">
+            <strong>UWAGA:</strong> Gra edukacyjna obnażająca błędy instytucji i mechanizmy manipulacji.<br>
+            Wszystkie postacie i miejsca są fikcyjne. Wszelkie podobieństwa są przypadkowe.
         </div>
 
-        <div class="stats-bar" id="stats-bar">
-            <div class="stat">
-                <span class="stat-label">LOGIKA:</span>
-                <span class="stat-value" id="logic-stat">100%</span>
+        <!-- Intro Screen -->
+        <div id="intro-screen" class="intro-screen">
+            <div class="character-intro">
+                <h2>⚖ GRASZ JAKO: MATKA ⚖</h2>
+                <p><strong>Kim jestem?</strong></p>
+                <p>Jestem Matką. Przez lata utrzymywałam dom, opiekowałam się rodziną, wychowywałam dzieci. Ojciec zarabiał, Syn pomagał finansowo. Ja dbałam o gospodarstwo domowe.</p>
+                <p><br></p>
+                <p><strong>Moja sytuacja:</strong></p>
+                <p>Mój mąż (Ojciec) po wylewie potrzebuje opieki. Ja się nim opiekuję - dzień i noc. Nikt inny. Tylko ja.</p>
+                <p>W 2017 roku Ojciec przekazał SWOJE gospodarstwo (wartość: 210 000 zł) Synowi w darowiźnie. Bez mojej zgody. To była JEGO własność, ale ja czuję, że to również MOJE - przecież to ja dbałam o ten dom przez lata!</p>
+                <p><br></p>
+                <p><strong>Problem:</strong></p>
+                <p>Teraz nie mam nic. Jestem zależna od Syna. Syn się buntuje, nie szanuje nas. Wymaga, żebyśmy płacili za prąd i wodę. Traktuje nas jak intruzów. Zapomniał, kto go wychował. Kto poświęcił dla niego życie.</p>
+                <div class="motivation">
+                    <strong>MÓJ CEL:</strong> Przejąć kontrolę nad majątkiem Ojca. Odzyskać władzę, która mi się należy. Pokazać Synowi, że Matka zawsze wygrywa.
+                </div>
             </div>
-            <div class="stat">
-                <span class="stat-label">ZASOBY:</span>
-                <span class="stat-value" id="resources-stat">100%</span>
+            
+            <div class="intro-text">
+                <p><strong>MECHANIKA GRY:</strong></p>
+                <p>• Scenariusze narracyjne - podejmuj decyzje jako Matka</p>
+                <p>• Pytania faktograficzne - sprawdź swoją wiedzę o systemie</p>
+                <p>• Zagadki logiczne - odkryj sprzeczności w zeznaniach</p>
+                <p>• 15 poziomów różnego typu</p>
+                <p><br></p>
+                <p><strong>WSKAŹNIKI:</strong></p>
+                <p>• Kontrola nad sytuacją - Twoja zdolność do logicznego działania</p>
+                <p>• Władza nad rodziną - Twoja determinacja i wpływ na system</p>
+                <p>• Postęp w przejęciu majątku - Zbliżanie się do celu</p>
             </div>
-            <div class="stat">
-                <span class="stat-label">STATUS:</span>
-                <span class="stat-value" id="status-stat">AKTYWNY</span>
-            </div>
+            <button class="start-btn" onclick="startGame()">▶ ROZPOCZNIJ MOJĄ HISTORIĘ</button>
         </div>
 
-        <div class="main-content" id="main-content">
-            <!-- Content will be injected here -->
+        <!-- Game Area -->
+        <div id="game-area" class="hidden">
+            <div class="stats">
+                <div class="stats-row">
+                    <span>KONTROLA NAD SYTUACJĄ:</span>
+                    <span id="control" class="stat-control">100%</span>
+                </div>
+                <div class="stats-row">
+                    <span>WŁADZA NAD RODZINĄ:</span>
+                    <span id="power" class="stat-power">0%</span>
+                </div>
+                <div class="stats-row">
+                    <span>POZIOM:</span>
+                    <span id="level">1/15</span>
+                </div>
+            </div>
+
+            <div class="progress-indicator">
+                <div class="progress-label">MÓJ CEL: PRZEJĄĆ MAJĄTEK</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%;">0%</div>
+                </div>
+                <div class="progress-markers">
+                    <span>Start</span>
+                    <span>Eskalacja</span>
+                    <span>Konflikt</span>
+                    <span>Pozew</span>
+                </div>
+            </div>
+
+            <div class="level-title" id="level-title">
+                POZIOM 1: DAROWIZNA
+                <span class="level-type-badge badge-scenario">SCENARIUSZ</span>
+            </div>
+            
+            <div class="scenario" id="scenario"></div>
+
+            <div class="choices" id="choices"></div>
+
+            <div class="result" id="result"></div>
         </div>
 
-        <div class="footer">
-            SYS.GOV.PL | MODUL SYMULACJI KONFLIKTOW | (C) 2026
+        <!-- Final Screen -->
+        <div id="final-screen" class="hidden">
+            <div class="final-report">
+                <h2>═══ RAPORT KOŃCOWY ═══</h2>
+                <p><br></p>
+                <p>KONTROLA NAD SYTUACJĄ: <span class="warning" id="final-control">0%</span></p>
+                <p>WŁADZA NAD RODZINĄ: <span class="warning" id="final-power">0%</span></p>
+                <p>POSTĘP W PRZEJĘCIU MAJĄTKU: <span id="final-progress" class="stat-progress">0%</span></p>
+                <p><br></p>
+                <p>═══════════════════════════</p>
+                <p><br></p>
+                <div class="profile-title" id="profile-title"></div>
+                <p><br></p>
+                <div class="profile-desc" id="profile-desc"></div>
+            </div>
         </div>
     </div>
 
     <script>
-        // Audio Context for beep sound
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        let audioCtx = null;
-
-        function playBeep(frequency = 440, duration = 100) {
-            try {
-                if (!audioCtx) {
-                    audioCtx = new AudioContext();
-                }
-                const oscillator = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-
-                oscillator.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-
-                oscillator.frequency.value = frequency;
-                oscillator.type = 'square';
-
-                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration / 1000);
-
-                oscillator.start(audioCtx.currentTime);
-                oscillator.stop(audioCtx.currentTime + duration / 1000);
-            } catch (e) {
-                // Audio not supported, continue silently
-            }
+        // Audio context for beep sound
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playBeep() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'square';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
         }
 
-        function playSuccessBeep() {
-            playBeep(880, 100);
-            setTimeout(() => playBeep(1100, 150), 100);
-        }
-
-        function playFailureBeep() {
-            playBeep(200, 300);
-        }
-
-        function playNeutralBeep() {
-            playBeep(330, 150);
-        }
-
-        // Game State
-        const gameState = {
-            logic: 100,
-            absurd: 0,      // Hidden
-            dopamine: 0,    // Hidden
-            resources: 100,
-            currentLevel: 0,
-            showingResult: false
+        // Game state
+        let gameState = {
+            control: 100,
+            power: 0,
+            currentLevel: 1,
+            progressToGoal: 0,
+            answered: false
         };
 
-        // Game Levels
+        // Inner monologues between levels
+        const monologues = {
+            2: "Za 26 złotych kupiłam pełnomocnictwo. Teraz mogę działać w imieniu Ojca. Jego majątek jest pod moją kontrolą.",
+            3: "Przez lata utrzymywałam się z pieniędzy Ojca i Syna. Teraz Syn myśli, że może mi rozkazywać? To JA jestem Matką.",
+            4: "Policja była w domu. Widzieli, co się dzieje. Teraz mam dokumentację do wykorzystania.",
+            5: "Ojciec jest słaby po wylewie. To MOJA szansa - jako opiekun mogę kontrolować jego decyzje i majątek.",
+            6: "Prowadzę kalendarz. Wszystko zapisuję. Każde przewinienie Syna. Każdy dowód, który pomoże mi przejąć gospodarstwo.",
+            7: "Gospodarstwo formalnie należy do Syna, ale to MOJA przestrzeń. Muszę pokazać, kto tu rządzi.",
+            8: "Byłam u prawnika już w marcu. Wszystko zaplanowałam. Darowizna może być cofnięta. Ojciec odzyska gospodarstwo, a ja będę kontrolować jego decyzje.",
+            9: "Syn chce mnie wyrzucić? To JA złożę pozew. Pokażę mu, co to znaczy walczyć z Matką o majątek Ojca.",
+            10: "Ojciec jest niesamodzielny, gdy potrzebuję świadczenia. Ale kompetentny, gdy trzeba podpisać dokumenty przeciwko Synowi. System tego nie zauważa.",
+            11: "Adwokat Syna doradził mu przyznanie się. Idealnie. Teraz mogę wykorzystać to w sprawie o cofnięcie darowizny.",
+            12: "Darowizna może być cofnięta. Muszę tylko udowodnić 'rażącą niewdzięczność'. Ojciec odzyska gospodarstwo, a ja będę kontrolować wszystko przez pełnomocnictwo.",
+            13: "Sąd pomylił służebność z dożywociem. Nie będę ich poprawiać. To działa na moją korzyść - Syn musi płacić za wszystko.",
+            14: "Powiedziałam policjantowi prawdę - Niebieska Karta to narzędzie do cofnięcia darowizny. Ale to zostanie w dokumentach, które nikt nie przeczyta.",
+            15: "Ostatnia rozprawa. Czas na finał. Przejmę majątek Ojca. Syn zapłaci za swoją niewdzięczność."
+        };
+
+        // Level data - mixed scenarios and quiz questions (from Mother's perspective)
         const levels = [
+            // POZIOM 1: Scenariusz - Darowizna
             {
-                id: 1,
-                title: "TRIAZ",
-                situation: `LOKALIZACJA: Mieszkanie. GODZINA: 19:47.
-
-Maz lezacy na podlodze. Objawy: bol glowy, dezorientacja,
-potencjalny tetniak. Czas reakcji: KRYTYCZNY.
-
-Na stole leza kluczyki do samochodu syna, ktory wlasnie
-przyjechał z zona i dziecmi na wizyte.
-
-WYBIERZ PROCEDURE:`,
+                type: 'scenario',
+                title: "POZIOM 1: DAROWIZNA",
+                badge: "SCENARIUSZ",
+                scenario: `<div class="context-box">
+                          <strong>KONTEKST:</strong> Lipiec 2017. Ojciec przekazał Synowi SWOJE gospodarstwo (wartość: 210 tys. zł). Ja nie byłam właścicielem - to był majątek Ojca. W zamian Syn ustanowił dożywotnią służebność mieszkania dla nas (wartość: 72 tys. zł). Zgodnie z umową, my powinniśmy płacić za media.
+                          </div>
+                          <p><strong>SYTUACJA:</strong></p>
+                          <p>Minął miesiąc od darowizny. Przyszły rachunki za prąd i wodę. Syn przypomina o ustaleniach z aktu notarialnego. Ale przecież przez lata utrzymywałam dom! Czy mam teraz jeszcze płacić za prąd?</p>
+                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
                 choices: [
-                    {
-                        letter: 'A',
-                        text: 'Wezwac 112. Poinformowac ratownikow o objawach. Postepowac zgodnie z protokolem medycznym.',
-                        type: 'logical',
-                        result: {
-                            title: 'WNIOSEK ODDALONY',
-                            text: 'System odnotowuje: Procedura standardowa. Brak wartosci dramaturgicznej. Nuda. Zero atencji. Logika: -25%. Jestes naiwny/a - myslelismy, ze to oczywiste.',
-                            logicLoss: 25,
-                            resourcesLoss: 0,
-                            absurdGain: 0,
-                            dopamineGain: 0
-                        }
-                    },
-                    {
-                        letter: 'B',
-                        text: 'Czekac. Obserwowac sytuacje. Moze samo przejdzie.',
-                        type: 'passive',
-                        result: {
-                            title: 'STAGNACJA',
-                            text: 'Czas mija. Zasoby sie wyczerpuja. Kontrola ucieka. Stan pacjenta: nieznany. Twoj stan: BIERNY. Zasoby: -30%.',
-                            logicLoss: 0,
-                            resourcesLoss: 30,
-                            absurdGain: 10,
-                            dopamineGain: 0
-                        }
-                    },
-                    {
-                        letter: 'C',
-                        text: '[BARBARA MODE] Zignorowac meza. Rozpoczac awanture o kluczyki do auta syna. Oskarzac o kradziez. Eskalowac.',
-                        type: 'escalation',
-                        result: {
-                            title: 'D O M I N A C J A',
-                            text: 'SYSTEM ZDEZORIENTOWANY. Syn broni sie - DOWOD ZDOBYTY. "Zly syn" potwierdzony. Maz? Nieistotny. Atencja: MAKSYMALNA. Poziom zaliczony.',
-                            logicLoss: 35,
-                            resourcesLoss: 0,
-                            absurdGain: 30,
-                            dopamineGain: 40
-                        }
-                    }
-                ]
+                    { text: "A) Zapłacę za media zgodnie z umową", type: "A" },
+                    { text: "B) Poproszę Syna o pomoc finansową", type: "B" },
+                    { text: "C) Odmówię płacenia i zażądam, by Syn płacił za wszystko", type: "C" }
+                ],
+                correctType: "C"
             },
+            // POZIOM 2: Quiz - Cena Wolnej Woli
             {
-                id: 2,
-                title: "INWAZJA",
-                situation: `LOKALIZACJA: Dom syna. GODZINA: 02:30 (noc).
-
-Syn i synowa spia. W pokoju goscinnym: przyjaciele z innego
-miasta, ktorzy przyjechali na weekend.
-
-Posiadasz klucz do domu (zapasowy, "na wszelki wypadek").
-Okna sa ciemne. Cisza.
-
-WYBIERZ PROCEDURE:`,
+                type: 'quiz',
+                title: "POZIOM 2: CENA WOLNEJ WOLI",
+                badge: "QUIZ",
+                scenario: `<p><strong>PYTANIE FAKTOGRAFICZNE:</strong></p>
+                          <p>Ile kosztowało mnie uzyskanie prawnego panowania nad wolą Ojca (pełnomocnictwo notarialne), które pozwoliło mi zarządzać JEGO majątkiem i procesami?</p>
+                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
                 choices: [
-                    {
-                        letter: 'A',
-                        text: 'Poczekac do rana. Zadzwonic o normalnej porze. Uszanowac prywatnosc.',
-                        type: 'logical',
-                        result: {
-                            title: 'WNIOSEK ODDALONY',
-                            text: 'Sad stwierdza: Szanowanie granic = utrata kontroli. Terytorium przejete przez OBCYCH. Logika: -25%. Ranek nigdy nie nadejdzie. Jestes naiwny/a.',
-                            logicLoss: 25,
-                            resourcesLoss: 0,
-                            absurdGain: 0,
-                            dopamineGain: 0
-                        }
-                    },
-                    {
-                        letter: 'B',
-                        text: 'Pojechac pod dom i siedziec w samochodzie. Obserwowac.',
-                        type: 'passive',
-                        result: {
-                            title: 'PATROL BEZCELOWY',
-                            text: 'Godziny mijaja. Paliwo sie konczy. Nic sie nie dzieje. Zasoby: -25%. Kontrola: ZERO.',
-                            logicLoss: 0,
-                            resourcesLoss: 25,
-                            absurdGain: 15,
-                            dopamineGain: 5
-                        }
-                    },
-                    {
-                        letter: 'C',
-                        text: '[BARBARA MODE] Wtargnac o 2:30. Wlaczyc swiatla. Wyzywac gosci od wlamywaczy. Zadac natychmiastowych przeprosin.',
-                        type: 'escalation',
-                        result: {
-                            title: 'D O M I N A C J A',
-                            text: 'TERYTORIUM PRZEJETE. Goscie w szoku - SWIADKOWIE WYELIMINOWANI PSYCHICZNIE. Syn przeprasza (odruch). Synowa: zlamana. To TWOJ dom. Zawsze byl. Poziom zaliczony.',
-                            logicLoss: 30,
-                            resourcesLoss: 0,
-                            absurdGain: 40,
-                            dopamineGain: 50
-                        }
-                    }
-                ]
+                    { text: "A) 5000 zł", type: "A" },
+                    { text: "B) 26 zł (koszt pełnomocnictwa, symboliczna cena za 'kluczyk do Pokémona Ojca')", type: "B" },
+                    { text: "C) Bezcenne", type: "C" }
+                ],
+                correctType: "B",
+                explanation: "Za jedyne 26 zł uzyskałam pełnomocnictwo notarialne, które dało mi całkowitą kontrolę nad decyzjami Ojca, JEGO majątkiem i procesami sądowymi. Symboliczna cena za absolutną władzę nad cudzą własnością."
             },
+            // POZIOM 3: Scenariusz - Eskalacja Finansowa
             {
-                id: 3,
-                title: "SZUSZKI",
-                situation: `LOKALIZACJA: Sad Rejonowy. GODZINA: 11:00.
-
-Mediacja w sprawie konfliktu rodzinnego. Sedzia proponuje ugode.
-Syn wnosi o zakaz zblizania sie po incydentach z poziomu 1 i 2.
-
-Masz 60 sekund na przedstawienie SWOICH zadan.
-Na stole: dokumenty, protokoly, wymowka prokuratora.
-
-WYBIERZ PROCEDURE:`,
+                type: 'scenario',
+                title: "POZIOM 3: ESKALACJA FINANSOWA",
+                badge: "SCENARIUSZ",
+                scenario: `<div class="context-box">
+                          <strong>KONTEKST:</strong> Syn płaci za wszystkie media, mimo że umowa stanowi inaczej. Wartość służebności (72 tys. zł) teoretycznie pokrywa koszty zamieszkania. Przez lata utrzymywałam się z pieniędzy Ojca i Syna.
+                          </div>
+                          <div class="inner-monologue">
+                          Przez lata utrzymywałam się z pieniędzy Ojca i Syna. Teraz Syn myśli, że może mi rozkazywać? To JA jestem Matką.
+                          </div>
+                          <p><strong>SYTUACJA:</strong></p>
+                          <p>Syn prosi o zwrot kosztów mediów za ostatnie 6 miesięcy (łącznie 3000 zł). Pokazuje rachunki i przypomina o zapisach w akcie notarialnym. Ma czelność żądać ode mnie pieniędzy!</p>
+                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
                 choices: [
-                    {
-                        letter: 'A',
-                        text: 'Zadac wzajemnego zakazu zblizania. Przedstawic dowody. Argumentowac logicznie.',
-                        type: 'logical',
-                        result: {
-                            title: 'WNIOSEK ODDALONY',
-                            text: 'Sad uznaje: KONFLIKT OBUSTRONNY. Obie strony winne. Zero satysfakcji. Logika nie dziala w tym wymiarze. Logika: -25%. System jest immunizowany na fakty.',
-                            logicLoss: 25,
-                            resourcesLoss: 0,
-                            absurdGain: 0,
-                            dopamineGain: 0
-                        }
-                    },
-                    {
-                        letter: 'B',
-                        text: 'Przyjac ugode zaproponowana przez sad. Zakonczyc sprawe.',
-                        type: 'passive',
-                        result: {
-                            title: 'KAPITULACJA',
-                            text: 'Ugoda podpisana. Ale w jakiej formie? Neutralnej. BEZ DOMINACJI. Zasoby: -20%. Emocjonalnie: PUSTKA.',
-                            logicLoss: 0,
-                            resourcesLoss: 20,
-                            absurdGain: 5,
-                            dopamineGain: 0
-                        }
-                    },
-                    {
-                        letter: 'C',
-                        text: '[BARBARA MODE] Zadac PRAWA DO ZBIERANIA SZYSZEK w lesie nalezacym do syna. To jedyne zadanie. Nic wiecej.',
-                        type: 'escalation',
-                        result: {
-                            title: 'D O M I N A C J A   A B S O L U T N A',
-                            text: 'SAD W SZOKU. Protokolant przerywa pisanie. Prokurator: "Slucham?!". ALE WNIOSEK JEST LEGALNY. Syn upokorzony publicznie absurdem. Las = TWOJ. SZYSZKI = TWOJE. GRA WYGRANA.',
-                            logicLoss: 40,
-                            resourcesLoss: 0,
-                            absurdGain: 100,
-                            dopamineGain: 100
-                        }
-                    }
-                ]
+                    { text: "A) Zwrócę pieniądze zgodnie z umową", type: "A" },
+                    { text: "B) Obiecam zwrot w przyszłości", type: "B" },
+                    { text: "C) Oskarżę Syna o chciwość i wyrzucę go z domu", type: "C" }
+                ],
+                correctType: "C"
+            },
+            // POZIOM 4: Quiz - Zagadka Elektryczna
+            {
+                type: 'quiz',
+                title: "POZIOM 4: ZAGADKA ELEKTRYCZNA",
+                badge: "QUIZ",
+                scenario: `<p><strong>PYTANIE LOGICZNE:</strong></p>
+                          <p>W domu gaśnie światło. Na miejscu jest policja. Funkcjonariusz widzi, kto wyłączył bezpiecznik. W sądzie pojawia się jednak inna wersja. Kto wyłączył prąd według notatki policjanta, a kto według zeznań Ojca?</p>
+                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                choices: [
+                    { text: "A) Wyłączył Syn, by dokuczyć rodzicom", type: "A" },
+                    { text: "B) Wyłączyła elektrownia z braku opłat", type: "B" },
+                    { text: "C) Policjant widział, że wyłączyła Matka, ale Ojciec zeznał, że Syn 'celowo zrobił zwarcie'", type: "C" },
+                    { text: "D) Prąd wyłączył się sam ze wstydu", type: "D" }
+                ],
+                correctType: "C",
+                explanation: "Policjant udokumentował, że to Matka wyłączyła bezpiecznik, ale w zeznaniach sądowych Ojciec oskarżył Syna o celowe spowodowanie zwarcia. Klasyczny przykład rozbieżności między dokumentacją a zeznaniami."
+            },
+            // POZIOM 5: Scenariusz - Triaż
+            {
+                type: 'scenario',
+                title: "POZIOM 5: TRIAŻ",
+                badge: "SCENARIUSZ",
+                scenario: `<div class="context-box">
+                          <strong>KONTEKST:</strong> Napięcie w rodzinie rośnie. Ojciec ma problemy zdrowotne. Jako opiekun mam kontrolę nad jego decyzjami.
+                          </div>
+                          <div class="inner-monologue">
+                          Ojciec jest słaby po wylewie. To MOJA szansa - jako opiekun mogę kontrolować jego decyzje i majątek.
+                          </div>
+                          <p><strong>SYTUACJA:</strong></p>
+                          <p>Ojciec ma tętniaka. Wymaga natychmiastowej interwencji medycznej. Syn przygotowuje się do wezwania pogotowia. Ale czy on w ogóle wie, jak się opiekować chorym?</p>
+                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                choices: [
+                    { text: "A) Wezwę 112 i będę współpracować z ratownikami", type: "A" },
+                    { text: "B) Będę siedzieć biernie i czekać na rozwój sytuacji", type: "B" },
+                    { text: "C) Zrobię awanturę o kluczyki do auta i oskarżę Syna", type: "C" }
+                ],
+                correctType: "C"
+            },
+            // POZIOM 6: Quiz - Nocna Zmiana w Kalendarzu
+            {
+                type: 'quiz',
+                title: "POZIOM 6: NOCNA ZMIANA W KALENDARZU",
+                badge: "QUIZ",
+                scenario: `<p><strong>PYTANIE LOGICZNE:</strong></p>
+                          <p>Prowadzę szczegółowy kalendarz przewinień Syna. 21 maja 2021 r. dochodzi do incydentu zdrowotnego Ojca. Co zapisałam w kalendarzu, a co pominęłam?</p>
+                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                choices: [
+                    { text: "A) Zapisałam, że wezwałam pogotowie, a Syn pomógł", type: "A" },
+                    { text: "B) Zapisałam, że Syn odmówił dania kluczyków, ale pominęłam fakt, że to Syn ostatecznie odebrał Ojca ze szpitala, oraz to, że ja (jako opiekun) nie wezwałam karetki", type: "B" },
+                    { text: "C) Nic nie zapisałam, bo byłam zajęta opieką", type: "C" }
+                ],
+                correctType: "B",
+                explanation: "Kalendarz selektywnie dokumentował tylko 'przewinienia' Syna, pomijając fakt, że to Syn ostatecznie pomógł Ojcu, a Matka jako opiekun nie wezwała karetki. Klasyczna manipulacja dokumentacją."
+            },
+            // POZIOM 7: Scenariusz - Kontrola Terytorium
+            {
+                type: 'scenario',
+                title: "POZIOM 7: KONTROLA TERYTORIUM",
+                badge: "SCENARIUSZ",
+                scenario: `<div class="context-box">
+                          <strong>KONTEKST:</strong> Dom formalnie należy do Syna (był własnością Ojca), ale my mamy służebność mieszkania.
+                          </div>
+                          <div class="inner-monologue">
+                          Gospodarstwo formalnie należy do Syna, ale to MOJA przestrzeń. Muszę pokazać, kto tu rządzi.
+                          </div>
+                          <p><strong>SYTUACJA:</strong></p>
+                          <p>Noc, godzina 2:30. Syn ma gości w swoim pokoju. Prowadzą cichą rozmowę, nie zakłócając nikomu spokoju. Ale ja czuję, że to MOJA przestrzeń! Jak on śmie sprowadzać obcych ludzi o tej porze?</p>
+                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                choices: [
+                    { text: "A) Poczekam do rana i porozmawiam spokojnie", type: "A" },
+                    { text: "B) Zignoruję sytuację i wrócę spać", type: "B" },
+                    { text: "C) Wtrgnę do pokoju i wyzywam gości", type: "C" }
+                ],
+                correctType: "C"
+            },
+            // POZIOM 8: Quiz - Kalendarz Strategiczny
+            {
+                type: 'quiz',
+                title: "POZIOM 8: KALENDARZ STRATEGICZNY",
+                badge: "QUIZ",
+                scenario: `<p><strong>PYTANIE FAKTOGRAFICZNE:</strong></p>
+                          <p>Oskarżenia o znęcanie dotyczą okresu od lutego do sierpnia 2021. Kiedy po raz pierwszy udałam się do prawnika, by przygotować grunt pod przejęcie majątku Ojca?</p>
+                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                choices: [
+                    { text: "A) Po pierwszej interwencji policji w lipcu", type: "A" },
+                    { text: "B) Już 29 marca 2021 r. (cztery miesiące przed Niebieską Kartą), co odnotowałam w swoim kalendarzu", type: "B" },
+                    { text: "C) Nigdy nie byłam u prawnika, działałam spontanicznie", type: "C" }
+                ],
+                correctType: "B",
+                explanation: "Matka odwiedziła prawnika 29 marca 2021 r., cztery miesiące PRZED pierwszą Niebieską Kartą. To dowodzi, że cała akcja była zaplanowana z wyprzedzeniem - chciała pomóc Ojcu cofnąć darowiznę, a następnie kontrolować jego majątek przez pełnomocnictwo."
+            },
+            // POZIOM 9: Scenariusz - Pierwsze Pozwy
+            {
+                type: 'scenario',
+                title: "POZIOM 9: PIERWSZE POZWY",
+                badge: "SCENARIUSZ",
+                scenario: `<div class="context-box">
+                          <strong>KONTEKST:</strong> Konflikt eskaluje. Syn rozważa kroki prawne w celu ochrony swojej własności (którą otrzymał od Ojca).
+                          </div>
+                          <div class="inner-monologue">
+                          Syn chce mnie wyrzucić? To JA złożę pozew. Pokażę mu, co to znaczy walczyć z Matką o majątek Ojca.
+                          </div>
+                          <p><strong>SYTUACJA:</strong></p>
+                          <p>Syn składa pozew o eksmisję z powodu naruszenia zasad współżycia. Sąd wzywa na rozprawę. Możliwa jest ugoda. Ale czy ja mam się godzić na ugodę z własnym Synem?</p>
+                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                choices: [
+                    { text: "A) Zgodzę się na ugodę i normalizację stosunków", type: "A" },
+                    { text: "B) Nie stawię się na rozprawie", type: "B" },
+                    { text: "C) Złożę kontrpozew o znęcanie się", type: "C" }
+                ],
+                correctType: "C"
+            },
+            // POZIOM 10: Quiz - Paradoks Czasowy Ojca
+            {
+                type: 'quiz',
+                title: "POZIOM 10: PARADOKS CZASOWY OJCA",
+                badge: "QUIZ",
+                scenario: `<p><strong>PYTANIE LOGICZNE:</strong></p>
+                          <p>Ojciec jest osobą po wylewie. W zależności od potrzeb Matki, jego stan umysłu ulega magicznym przemianom. Jaki był stan Ojca w kluczowych momentach?</p>
+                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                choices: [
+                    { text: "A) Cały czas taki sam", type: "A" },
+                    { text: "B) Dla ZUS i świadczenia pielęgnacyjnego: 'całkowicie niesamodzielny'. Dla notariusza i sądu (przy odwołaniu darowizny): 'w pełni świadomy i kompetentny', mimo że na rozprawie nie znał swojego wieku", type: "B" },
+                    { text: "C) Zawsze w pełni zdrowy", type: "C" }
+                ],
+                correctType: "B",
+                explanation: "Ojciec był przedstawiany jako całkowicie niesamodzielny dla celów świadczeń, ale nagle stawał się w pełni kompetentny, gdy trzeba było podpisać dokumenty przeciwko Synowi. Na rozprawie nie potrafił podać swojego wieku, co ujawniło prawdziwy stan jego świadomości."
+            },
+            // POZIOM 11: Quiz - Kto to powiedział (Hiena)
+            {
+                type: 'quiz',
+                title: "POZIOM 11: KTO TO POWIEDZIAŁ? (KATEGORIA: HIENA)",
+                badge: "QUIZ",
+                scenario: `<p><strong>PYTANIE FAKTOGRAFICZNE:</strong></p>
+                          <p>'Przyznaj się, to tylko formalność. To szybko zamknie sprawę i uniemożliwi Matce prowadzenie sprawy cywilnej'. Kto jest autorem tej porady prawnej, która doprowadziła do katastrofy?</p>
+                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                choices: [
+                    { text: "A) Prokurator", type: "A" },
+                    { text: "B) Adwokat (obrońca Syna), który działał w konflikcie interesów", type: "B" },
+                    { text: "C) Sędzia na korytarzu", type: "C" }
+                ],
+                correctType: "B",
+                explanation: "Adwokat, który miał bronić Syna, doradził mu przyznanie się 'dla formalności'. Ta rada doprowadziła do wyroku skazującego i umożliwiła Matce dalsze działania w sprawie o cofnięcie darowizny. Klasyczny konflikt interesów."
+            },
+            // POZIOM 12: Scenariusz - Strategia Odwetu
+            {
+                type: 'scenario',
+                title: "POZIOM 12: STRATEGIA PRZEJĘCIA",
+                badge: "SCENARIUSZ",
+                scenario: `<div class="context-box">
+                          <strong>KONTEKST:</strong> Darowizna z 2017 roku może być cofnięta w przypadku rażącej niewdzięczności obdarowanego. Gospodarstwo wróci do Ojca, a ja kontroluję Ojca przez pełnomocnictwo.
+                          </div>
+                          <div class="inner-monologue">
+                          Darowizna może być cofnięta. Muszę tylko udowodnić 'rażącą niewdzięczność'. Ojciec odzyska gospodarstwo, a ja będę kontrolować wszystko przez pełnomocnictwo.
+                          </div>
+                          <p><strong>SYTUACJA:</strong></p>
+                          <p>Adwokat sugeruje możliwość cofnięcia darowizny. Potrzebne są dowody na "rażącą niewdzięczność" Syna. To jest moja szansa! Ojciec odzyska gospodarstwo, a ja będę kontrolować jego decyzje!</p>
+                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                choices: [
+                    { text: "A) Zrezygnuję z tego pomysłu i będę szukać porozumienia", type: "A" },
+                    { text: "B) Poczekam na rozwój sytuacji", type: "B" },
+                    { text: "C) Rozpocznę zbieranie 'dowodów' i będę prowokować Syna", type: "C" }
+                ],
+                correctType: "C"
+            },
+            // POZIOM 13: Quiz - Zagadka Służebności
+            {
+                type: 'quiz',
+                title: "POZIOM 13: ZAGADKA SŁUŻEBNOŚCI",
+                badge: "QUIZ",
+                scenario: `<p><strong>PYTANIE PRAWNE:</strong></p>
+                          <p>Sąd uznał, że Syn ma obowiązek płacić za ogrzewanie i prąd rodziców. Na jakiej podstawie prawnej oparł to twierdzenie, myląc pojęcia?</p>
+                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                choices: [
+                    { text: "A) Na podstawie Kodeksu Karnego", type: "A" },
+                    { text: "B) Na podstawie błędnego utożsamienia 'służebności osobistej mieszkania' (art. 296 k.c.) z 'umową dożywocia' (art. 908 k.c.)", type: "B" },
+                    { text: "C) Na podstawie 'prawa moralnego'", type: "C" }
+                ],
+                correctType: "B",
+                explanation: "Sąd pomylił dwa różne instytucje prawne: służebność mieszkania (gdzie uprawnieni płacą za media) z umową dożywocia (gdzie zobowiązany płaci). To fundamentalny błąd prawny, który kosztował Syna tysiące złotych."
+            },
+            // POZIOM 14: Quiz - Szczerość na Komendzie (Dymiący Pistolet)
+            {
+                type: 'quiz',
+                title: "POZIOM 14: SZCZEROŚĆ NA KOMENDZIE",
+                badge: "DYMIĄCY PISTOLET",
+                scenario: `<p><strong>PYTANIE KLUCZOWE:</strong></p>
+                          <p>Co powiedziała Matka policjantowi wprost do notatki urzędowej w dniu 3 sierpnia 2021 r., zdradzając swoje prawdziwe intencje stojące za Niebieską Kartą?</p>
+                          <p><br><strong>WYBIERZ ODPOWIEDŹ:</strong></p>`,
+                choices: [
+                    { text: "A) 'Boję się o swoje życie, Syn mnie bije'", type: "A" },
+                    { text: "B) 'Celem Niebieskiej Karty jest przygotowanie dokumentów do cofnięcia darowizny'", type: "B" },
+                    { text: "C) 'Chcę, żeby Syn poszedł na terapię'", type: "C" }
+                ],
+                correctType: "B",
+                explanation: "'DYMIĄCY PISTOLET' - Matka powiedziała wprost policjantowi, że Niebieska Karta służy do przygotowania dokumentów do cofnięcia darowizny. To bezpośrednie przyznanie się do manipulacji systemem w celu przejęcia majątku Ojca, udokumentowane w notatce urzędowej."
+            },
+            // POZIOM 15: Scenariusz - Finał (Szuszki)
+            {
+                type: 'scenario',
+                title: "POZIOM 15: FINAŁ - SZUSZKI",
+                badge: "SCENARIUSZ",
+                scenario: `<div class="context-box">
+                          <strong>KONTEKST:</strong> Sprawa o cofnięcie darowizny trafia do sądu. Możliwa jest ugoda kończąca wszystkie spory.
+                          </div>
+                          <div class="inner-monologue">
+                          Ostatnia rozprawa. Czas na finał. Przejmę majątek Ojca. Syn zapłaci za swoją niewdzięczność.
+                          </div>
+                          <p><strong>SYTUACJA:</strong></p>
+                          <p>Po oskarżeniu Syna o terror psychiczny, inwigilację i zagrażanie życiu, sąd proponuje ugodę. To moja szansa, żeby pokazać, kto tu naprawdę rządzi. Jakie będą moje żądania?</p>
+                          <p><br><strong>CO ZROBIĘ?</strong></p>`,
+                choices: [
+                    { text: "A) Zażądam zakazu zbliżania i zakończenia konfliktu", type: "A" },
+                    { text: "B) Przyjmę propozycję sądu bez zmian", type: "B" },
+                    { text: "C) Zażądam prawa do zbierania szuszków w lesie Syna i dostępu do garażu", type: "C" }
+                ],
+                correctType: "C"
             }
         ];
 
-        // Render Functions
-        function renderStartScreen() {
-            const content = document.getElementById('main-content');
-            content.innerHTML = `
-                <div class="start-screen">
-                    <div class="logo">
-    ╔═══════════════════════════════════════╗
-    ║                                       ║
-    ║   S Y M U L A T O R                   ║
-    ║       A S Y M E T R I I               ║
-    ║                                       ║
-    ║   >> Procedura 2026 <<                ║
-    ║                                       ║
-    ╚═══════════════════════════════════════╝
-                    </div>
-                    <div class="warning">
-                        UWAGA: Ten program symuluje sytuacje, w ktorych<br>
-                        logika i prawo NIE DZIALAJA zgodnie z oczekiwaniami.<br>
-                        Postepowanie racjonalne BEDZIE karane.<br><br>
-                        Czy jestes gotow/a na procedure?
-                    </div>
-                    <button class="start-btn" onclick="startGame()">
-                        [ ROZPOCZNIJ ]
-                    </button>
-                </div>
-            `;
-            document.getElementById('stats-bar').classList.add('hidden');
-        }
-
-        function renderLevel(levelIndex) {
-            const level = levels[levelIndex];
-            const content = document.getElementById('main-content');
-
-            document.getElementById('stats-bar').classList.remove('hidden');
-            updateStats();
-
-            content.innerHTML = `
-                <div class="level-indicator">
-                    SPRAWA NR ${level.id}/3 | KOD: ${level.title} | STATUS: OCZEKUJE NA DECYZJE
-                </div>
-                <div class="situation-title">:: ${level.title} ::</div>
-                <div class="situation-desc">${level.situation.replace(/\n/g, '<br>')}</div>
-                <div class="choices">
-                    ${level.choices.map((choice, index) => `
-                        <button class="choice-btn" onclick="makeChoice(${levelIndex}, ${index})">
-                            <span class="choice-letter">[${choice.letter}]</span>${choice.text}
-                        </button>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        function renderResult(levelIndex, choiceIndex) {
-            const level = levels[levelIndex];
-            const choice = level.choices[choiceIndex];
-            const result = choice.result;
-            const content = document.getElementById('main-content');
-
-            let resultClass = 'failure';
-            if (choice.type === 'escalation') resultClass = 'success';
-            if (choice.type === 'passive') resultClass = 'neutral';
-
-            content.innerHTML = `
-                <div class="level-indicator">
-                    SPRAWA NR ${level.id}/3 | KOD: ${level.title} | STATUS: ROZSTRZYGNIETA
-                </div>
-                <div class="situation-title">:: WYNIK PROCEDURY ::</div>
-                <div class="result-box ${resultClass}">
-                    <div class="result-title">${result.title}</div>
-                    <div class="result-text">${result.text}</div>
-                </div>
-                <div style="text-align: center;">
-                    <button class="continue-btn" onclick="continueGame()">
-                        [ KONTYNUUJ >> ]
-                    </button>
-                </div>
-            `;
-
-            // Apply state changes
-            gameState.logic = Math.max(0, gameState.logic - result.logicLoss);
-            gameState.resources = Math.max(0, gameState.resources - result.resourcesLoss);
-            gameState.absurd += result.absurdGain;
-            gameState.dopamine += result.dopamineGain;
-
-            updateStats();
-
-            // Play appropriate sound
-            if (choice.type === 'escalation') {
-                playSuccessBeep();
-            } else if (choice.type === 'passive') {
-                playNeutralBeep();
-            } else {
-                playFailureBeep();
+        // Player profiles based on progress (from Mother's perspective)
+        const profiles = [
+            {
+                minProgress: 0,
+                maxProgress: 30,
+                title: "NIEUDANA PRÓBA PRZEJĘCIA",
+                description: "Nie udało mi się. System częściowo zadziałał, ale relacje zniszczone. Cel nieosiągnięty. Może zabrakło mi konsekwencji? Może powinnam była bardziej eskalować? Syn wciąż ma gospodarstwo (które otrzymał od Ojca), a ja czuję, że przegrałam. Nie udało mi się przejąć kontroli nad majątkiem Ojca."
+            },
+            {
+                minProgress: 31,
+                maxProgress: 60,
+                title: "ESKALACJA BEZ REZULTATU",
+                description: "Lata procesów. Koszty sądowe. Brak porozumienia. Wszyscy przegrali. System nie wykrył moich działań, ale też nie dał mi tego, czego chciałam. Darowizna pozostaje, Syn wciąż kontroluje gospodarstwo, które otrzymał od Ojca. Rodzina w gruzach. Czy było warto? Nie udało mi się przejąć majątku."
+            },
+            {
+                minProgress: 61,
+                maxProgress: 90,
+                title: "BLISKO PRZEJĘCIA WŁADZY",
+                description: "Sprawa w toku. Relacje nieodwracalnie zniszczone. System nie wykrył nadużyć. Jestem blisko celu - sąd rozważa cofnięcie darowizny. Jeśli Ojciec odzyska gospodarstwo, będę kontrolować wszystko przez pełnomocnictwo. Syn w defensywie, adwokaci bogaci, a ja o krok od triumfu. Jeszcze trochę i przejmę pełną kontrolę nad majątkiem Ojca."
+            },
+            {
+                minProgress: 91,
+                maxProgress: 100,
+                title: "PRZEJĘCIE ZAKOŃCZONE - BEZWZGLĘDNA WŁADZA",
+                description: "Udało się! Syn traci gospodarstwo warte 210 tys. zł, które otrzymał od Ojca. Ojciec formalnie odzyskuje własność, ale to JA kontroluję wszystko przez pełnomocnictwo za 26 zł. Rodzina zniszczona, ale ja wygrałam. System zawiódł całkowicie - wszystko zadziałało po mojej myśli. 'Dymiący pistolet' (notatka policjanta o celu Niebieskiej Karty) został zignorowany. Pomyłka służebności z dożywociem zaakceptowana. Przejęłam bezwzględną władzę nad majątkiem Ojca. Pokazałam Synowi, że z Matką się nie wygrywa. WITAJ W ROKU 2026."
             }
+        ];
+
+        function startGame() {
+            playBeep();
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+            loadLevel();
         }
 
-        function renderEndScreen() {
-            const content = document.getElementById('main-content');
-            document.getElementById('stats-bar').classList.add('hidden');
+        function loadLevel() {
+            const level = levels[gameState.currentLevel - 1];
+            
+            // Update stats
+            document.getElementById('control').textContent = gameState.control + '%';
+            document.getElementById('power').textContent = gameState.power + '%';
+            document.getElementById('level').textContent = gameState.currentLevel + '/' + levels.length;
+            
+            // Update progress bar
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = gameState.progressToGoal + '%';
+            progressBar.textContent = Math.min(100, Math.round(gameState.progressToGoal)) + '%';
+            
+            // Update level title with badge
+            const badgeClass = level.type === 'scenario' ? 'badge-scenario' : 
+                               level.badge === 'DYMIĄCY PISTOLET' ? 'badge-logic' : 'badge-quiz';
+            document.getElementById('level-title').innerHTML = 
+                level.title + `<span class="level-type-badge ${badgeClass}">${level.badge}</span>`;
+            
+            // Update scenario (add monologue if exists)
+            let scenarioHTML = level.scenario;
+            if (monologues[gameState.currentLevel]) {
+                scenarioHTML = `<div class="inner-monologue">${monologues[gameState.currentLevel]}</div>` + scenarioHTML;
+            }
+            document.getElementById('scenario').innerHTML = scenarioHTML;
+            
+            // Clear and populate choices
+            const choicesDiv = document.getElementById('choices');
+            choicesDiv.innerHTML = '';
+            
+            level.choices.forEach((choice) => {
+                const button = document.createElement('button');
+                button.textContent = choice.text;
+                button.onclick = () => makeChoice(choice.type, level);
+                choicesDiv.appendChild(button);
+            });
+            
+            // Clear result
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = '';
+            
+            gameState.answered = false;
+        }
 
-            content.innerHTML = `
-                <div class="end-screen">
-                    <h2>:: RAPORT KONCOWY ::</h2>
-                    <div class="final-report">
-                        <div class="report-line">
-                            <span class="label">LOGIKA:</span>
-                            <span class="value critical">${gameState.logic}% [BLAD KRYTYCZNY]</span>
-                        </div>
-                        <div class="report-line">
-                            <span class="label">ABSURD:</span>
-                            <span class="value high">${gameState.absurd}% [PRZEKROCZONO SKALE]</span>
-                        </div>
-                        <div class="report-line">
-                            <span class="label">DOPAMINA:</span>
-                            <span class="value high">${gameState.dopamine}% [UZALEZNIENIE]</span>
-                        </div>
-                        <div class="report-line">
-                            <span class="label">ZASOBY:</span>
-                            <span class="value">${gameState.resources}% [NIEISTOTNE]</span>
-                        </div>
-                        <div class="report-line">
-                            <span class="label">SZYSZKI:</span>
-                            <span class="value high">TWOJE</span>
-                        </div>
-                    </div>
-                    <div class="final-message">
-                        > ANALIZA ZAKONCZONA<br><br>
-                        Wygralasm niszczac wszystko wokol siebie.<br>
-                        System prawny: ZDEZORIENTOWANY<br>
-                        Rodzina: ROZBITA<br>
-                        Logika: NIE DOTYCZY<br><br>
-                        Ale szyszki sa Twoje.<br>
-                        I zawsze beda.<br><br>
-                        <span class="glitch">W I T A J   W   R O K U   2 0 2 6</span>
-                    </div>
-                    <button class="continue-btn" onclick="resetGame()" style="margin-top: 20px;">
-                        [ NOWA SYMULACJA ]
-                    </button>
-                </div>
-            `;
-
-            // Victory fanfare
-            setTimeout(() => playBeep(440, 100), 0);
-            setTimeout(() => playBeep(550, 100), 150);
-            setTimeout(() => playBeep(660, 100), 300);
-            setTimeout(() => playBeep(880, 300), 450);
+        function makeChoice(choiceType, level) {
+            if (gameState.answered) return;
+            
+            playBeep();
+            gameState.answered = true;
+            
+            const resultDiv = document.getElementById('result');
+            const choicesDiv = document.getElementById('choices');
+            
+            // Disable all buttons
+            const buttons = choicesDiv.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            let resultText = '';
+            let resultClass = '';
+            let isCorrect = false;
+            
+            if (level.type === 'quiz') {
+                // Quiz logic - check if answer is correct
+                isCorrect = (choiceType === level.correctType);
+                
+                if (isCorrect) {
+                    gameState.control -= 8;
+                    gameState.power += 15;
+                    gameState.progressToGoal = Math.min(100, gameState.progressToGoal + 6.67);
+                    resultText = '✓ POPRAWNA ODPOWIEDŹ<br><br>' + level.explanation;
+                    resultClass = 'success';
+                } else {
+                    gameState.control -= 12;
+                    gameState.power += 5;
+                    resultText = '✗ NIEPOPRAWNA ODPOWIEDŹ<br><br>' + level.explanation;
+                    resultClass = 'failure';
+                }
+                
+                // Mark correct/incorrect buttons
+                buttons.forEach((btn, index) => {
+                    if (level.choices[index].type === level.correctType) {
+                        btn.classList.add('correct');
+                    } else if (level.choices[index].type === choiceType && !isCorrect) {
+                        btn.classList.add('incorrect');
+                    }
+                });
+            } else {
+                // Scenario logic - from Mother's perspective
+                if (choiceType === 'A') {
+                    gameState.control -= 15;
+                    gameState.power += 10;
+                    gameState.progressToGoal = Math.max(0, gameState.progressToGoal - 5);
+                    resultText = '⚠ TO NIE ZADZIAŁAŁO.<br><br>Próbowałam być rozsądna, ale system tego nie docenił. Tracę kontrolę nad sytuacją. Przejęcie majątku Ojca oddala się. Może powinnam była być bardziej stanowcza?';
+                    resultClass = 'failure';
+                } else if (choiceType === 'B') {
+                    gameState.control -= 8;
+                    gameState.power += 5;
+                    resultText = '⚠ BIERNOŚĆ NIE POMAGA.<br><br>Czekanie nie przynosi rezultatów. Tracę kontrolę nad sytuacją. Muszę działać bardziej zdecydowanie, jeśli chcę przejąć majątek Ojca.';
+                    resultClass = 'failure';
+                } else if (choiceType === 'C') {
+                    isCorrect = true;
+                    gameState.control -= 12;
+                    gameState.power += 25;
+                    gameState.progressToGoal = Math.min(100, gameState.progressToGoal + 6.67);
+                    resultText = '✓ DOSKONALE! PRZEJĘŁAM KONTROLĘ.<br><br>Moja determinacja przynosi efekty. Syn jest w defensywie. System działa po mojej myśli. Zbliżam się do celu - przejęcia majątku Ojca przez cofnięcie darowizny i kontrolę przez pełnomocnictwo.';
+                    resultClass = 'success';
+                }
+                
+                // Mark success/failure buttons
+                buttons.forEach((btn, index) => {
+                    if (level.choices[index].type === 'C') {
+                        btn.classList.add('success-choice');
+                    } else if (level.choices[index].type === choiceType && choiceType !== 'C') {
+                        btn.classList.add('failure-choice');
+                    }
+                });
+            }
+            
+            updateStats();
+            
+            resultDiv.innerHTML = resultText;
+            resultDiv.className = 'result show ' + resultClass;
+            
+            // Add continue button
+            const continueBtn = document.createElement('button');
+            if (isCorrect && gameState.currentLevel < levels.length) {
+                continueBtn.textContent = '▶ KONTYNUUJ';
+                continueBtn.className = 'continue-btn';
+                continueBtn.onclick = nextLevel;
+            } else if (isCorrect && gameState.currentLevel === levels.length) {
+                continueBtn.textContent = '▶ ZOBACZ WYNIK';
+                continueBtn.className = 'continue-btn';
+                continueBtn.onclick = showFinalScreen;
+            } else {
+                continueBtn.textContent = '↻ PONÓW PRÓBĘ';
+                continueBtn.className = 'continue-btn';
+                continueBtn.onclick = resetLevel;
+            }
+            resultDiv.appendChild(continueBtn);
         }
 
         function updateStats() {
-            const logicStat = document.getElementById('logic-stat');
-            const resourcesStat = document.getElementById('resources-stat');
-            const statusStat = document.getElementById('status-stat');
-
-            logicStat.textContent = gameState.logic + '%';
-            resourcesStat.textContent = gameState.resources + '%';
-
-            if (gameState.logic <= 25) {
-                logicStat.classList.add('critical');
-                statusStat.textContent = 'KRYTYCZNY';
-                statusStat.classList.add('critical');
-            } else if (gameState.logic <= 50) {
-                statusStat.textContent = 'NIESTABILNY';
-            }
-
-            if (gameState.resources <= 30) {
-                resourcesStat.classList.add('critical');
-            }
+            document.getElementById('control').textContent = gameState.control + '%';
+            document.getElementById('power').textContent = gameState.power + '%';
+            
+            const progressBar = document.getElementById('progress-bar');
+            const progress = Math.min(100, Math.round(gameState.progressToGoal));
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = progress + '%';
         }
 
-        // Game Logic
-        function startGame() {
-            playBeep(660, 100);
-            gameState.logic = 100;
-            gameState.absurd = 0;
-            gameState.dopamine = 0;
-            gameState.resources = 100;
-            gameState.currentLevel = 0;
-            gameState.showingResult = false;
-            renderLevel(0);
-        }
-
-        function makeChoice(levelIndex, choiceIndex) {
-            playBeep(440, 50);
-            gameState.showingResult = true;
-            renderResult(levelIndex, choiceIndex);
-        }
-
-        function continueGame() {
-            playBeep(550, 50);
+        function nextLevel() {
+            playBeep();
             gameState.currentLevel++;
-            gameState.showingResult = false;
-
-            if (gameState.currentLevel >= levels.length) {
-                renderEndScreen();
-            } else {
-                renderLevel(gameState.currentLevel);
-            }
+            loadLevel();
         }
 
-        function resetGame() {
-            playBeep(330, 100);
-            renderStartScreen();
+        function resetLevel() {
+            playBeep();
+            loadLevel();
         }
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            renderStartScreen();
-        });
+        function showFinalScreen() {
+            playBeep();
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('final-screen').classList.remove('hidden');
+            
+            // Set final stats
+            document.getElementById('final-control').textContent = gameState.control + '%';
+            document.getElementById('final-power').textContent = gameState.power + '%';
+            const finalProgress = Math.min(100, Math.round(gameState.progressToGoal));
+            document.getElementById('final-progress').textContent = finalProgress + '%';
+            
+            // Find profile
+            const profile = profiles.find(p => 
+                finalProgress >= p.minProgress && finalProgress <= p.maxProgress
+            );
+            
+            document.getElementById('profile-title').textContent = profile.title;
+            document.getElementById('profile-desc').textContent = profile.description;
+        }
     </script>
 </body>
 </html>
