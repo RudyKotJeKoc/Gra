@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYMULATOR ASYMETRII: Procedura 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f0f0;
+            font-family: 'Courier New', Courier, monospace;
+            color: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            border: 3px solid #000;
+            background: #fff;
+            box-shadow: 8px 8px 0 #000;
+        }
+
+        .header {
+            background: #000;
+            color: #f0f0f0;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 3px solid #000;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            border-bottom: 2px solid #000;
+            background: #e0e0e0;
+            font-size: 12px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-label {
+            font-weight: bold;
+        }
+
+        .stat-value {
+            background: #000;
+            color: #fff;
+            padding: 2px 8px;
+        }
+
+        .stat-value.critical {
+            background: #8b0000;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+
+        .main-content {
+            padding: 20px;
+            min-height: 300px;
+        }
+
+        .level-indicator {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #999;
+        }
+
+        .situation-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .situation-desc {
+            line-height: 1.6;
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #999;
+            background: #fafafa;
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .choice-btn {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            padding: 12px 15px;
+            border: 2px solid #000;
+            background: #fff;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.1s;
+        }
+
+        .choice-btn:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .choice-btn:active {
+            transform: translate(2px, 2px);
+        }
+
+        .choice-btn .choice-letter {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .result-box {
+            padding: 20px;
+            margin-top: 20px;
+            border: 3px solid #000;
+            text-align: center;
+        }
+
+        .result-box.failure {
+            background: #ffe0e0;
+            border-color: #8b0000;
+        }
+
+        .result-box.success {
+            background: #e0ffe0;
+            border-color: #006400;
+        }
+
+        .result-box.neutral {
+            background: #fff3cd;
+            border-color: #856404;
+        }
+
+        .result-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .result-text {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .continue-btn {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            padding: 10px 30px;
+            margin-top: 20px;
+            border: 2px solid #000;
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .continue-btn:hover {
+            background: #333;
+        }
+
+        .end-screen {
+            text-align: center;
+        }
+
+        .end-screen h2 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .final-report {
+            text-align: left;
+            padding: 20px;
+            border: 2px solid #000;
+            background: #fafafa;
+            margin-bottom: 20px;
+        }
+
+        .report-line {
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .report-line .label {
+            display: inline-block;
+            width: 120px;
+        }
+
+        .report-line .value {
+            font-weight: bold;
+        }
+
+        .report-line .value.critical {
+            color: #8b0000;
+        }
+
+        .report-line .value.high {
+            color: #006400;
+        }
+
+        .final-message {
+            padding: 15px;
+            background: #000;
+            color: #fff;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-screen .logo {
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .start-screen .warning {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px dashed #999;
+        }
+
+        .start-btn {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            padding: 15px 50px;
+            border: 3px solid #000;
+            background: #fff;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .start-btn:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer {
+            padding: 10px;
+            border-top: 2px solid #000;
+            background: #e0e0e0;
+            font-size: 10px;
+            text-align: center;
+            color: #666;
+        }
+
+        .glitch {
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 2s steps(40, end);
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SYMULATOR ASYMETRII</h1>
+            <div class="subtitle">Procedura 2026 | Wersja 1.0.0</div>
+        </div>
+
+        <div class="stats-bar" id="stats-bar">
+            <div class="stat">
+                <span class="stat-label">LOGIKA:</span>
+                <span class="stat-value" id="logic-stat">100%</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">ZASOBY:</span>
+                <span class="stat-value" id="resources-stat">100%</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">STATUS:</span>
+                <span class="stat-value" id="status-stat">AKTYWNY</span>
+            </div>
+        </div>
+
+        <div class="main-content" id="main-content">
+            <!-- Content will be injected here -->
+        </div>
+
+        <div class="footer">
+            SYS.GOV.PL | MODUL SYMULACJI KONFLIKTOW | (C) 2026
+        </div>
+    </div>
+
+    <script>
+        // Audio Context for beep sound
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playBeep(frequency = 440, duration = 100) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new AudioContext();
+                }
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                oscillator.frequency.value = frequency;
+                oscillator.type = 'square';
+
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration / 1000);
+
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + duration / 1000);
+            } catch (e) {
+                // Audio not supported, continue silently
+            }
+        }
+
+        function playSuccessBeep() {
+            playBeep(880, 100);
+            setTimeout(() => playBeep(1100, 150), 100);
+        }
+
+        function playFailureBeep() {
+            playBeep(200, 300);
+        }
+
+        function playNeutralBeep() {
+            playBeep(330, 150);
+        }
+
+        // Game State
+        const gameState = {
+            logic: 100,
+            absurd: 0,      // Hidden
+            dopamine: 0,    // Hidden
+            resources: 100,
+            currentLevel: 0,
+            showingResult: false
+        };
+
+        // Game Levels
+        const levels = [
+            {
+                id: 1,
+                title: "TRIAZ",
+                situation: `LOKALIZACJA: Mieszkanie. GODZINA: 19:47.
+
+Maz lezacy na podlodze. Objawy: bol glowy, dezorientacja,
+potencjalny tetniak. Czas reakcji: KRYTYCZNY.
+
+Na stole leza kluczyki do samochodu syna, ktory wlasnie
+przyjechał z zona i dziecmi na wizyte.
+
+WYBIERZ PROCEDURE:`,
+                choices: [
+                    {
+                        letter: 'A',
+                        text: 'Wezwac 112. Poinformowac ratownikow o objawach. Postepowac zgodnie z protokolem medycznym.',
+                        type: 'logical',
+                        result: {
+                            title: 'WNIOSEK ODDALONY',
+                            text: 'System odnotowuje: Procedura standardowa. Brak wartosci dramaturgicznej. Nuda. Zero atencji. Logika: -25%. Jestes naiwny/a - myslelismy, ze to oczywiste.',
+                            logicLoss: 25,
+                            resourcesLoss: 0,
+                            absurdGain: 0,
+                            dopamineGain: 0
+                        }
+                    },
+                    {
+                        letter: 'B',
+                        text: 'Czekac. Obserwowac sytuacje. Moze samo przejdzie.',
+                        type: 'passive',
+                        result: {
+                            title: 'STAGNACJA',
+                            text: 'Czas mija. Zasoby sie wyczerpuja. Kontrola ucieka. Stan pacjenta: nieznany. Twoj stan: BIERNY. Zasoby: -30%.',
+                            logicLoss: 0,
+                            resourcesLoss: 30,
+                            absurdGain: 10,
+                            dopamineGain: 0
+                        }
+                    },
+                    {
+                        letter: 'C',
+                        text: '[BARBARA MODE] Zignorowac meza. Rozpoczac awanture o kluczyki do auta syna. Oskarzac o kradziez. Eskalowac.',
+                        type: 'escalation',
+                        result: {
+                            title: 'D O M I N A C J A',
+                            text: 'SYSTEM ZDEZORIENTOWANY. Syn broni sie - DOWOD ZDOBYTY. "Zly syn" potwierdzony. Maz? Nieistotny. Atencja: MAKSYMALNA. Poziom zaliczony.',
+                            logicLoss: 35,
+                            resourcesLoss: 0,
+                            absurdGain: 30,
+                            dopamineGain: 40
+                        }
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "INWAZJA",
+                situation: `LOKALIZACJA: Dom syna. GODZINA: 02:30 (noc).
+
+Syn i synowa spia. W pokoju goscinnym: przyjaciele z innego
+miasta, ktorzy przyjechali na weekend.
+
+Posiadasz klucz do domu (zapasowy, "na wszelki wypadek").
+Okna sa ciemne. Cisza.
+
+WYBIERZ PROCEDURE:`,
+                choices: [
+                    {
+                        letter: 'A',
+                        text: 'Poczekac do rana. Zadzwonic o normalnej porze. Uszanowac prywatnosc.',
+                        type: 'logical',
+                        result: {
+                            title: 'WNIOSEK ODDALONY',
+                            text: 'Sad stwierdza: Szanowanie granic = utrata kontroli. Terytorium przejete przez OBCYCH. Logika: -25%. Ranek nigdy nie nadejdzie. Jestes naiwny/a.',
+                            logicLoss: 25,
+                            resourcesLoss: 0,
+                            absurdGain: 0,
+                            dopamineGain: 0
+                        }
+                    },
+                    {
+                        letter: 'B',
+                        text: 'Pojechac pod dom i siedziec w samochodzie. Obserwowac.',
+                        type: 'passive',
+                        result: {
+                            title: 'PATROL BEZCELOWY',
+                            text: 'Godziny mijaja. Paliwo sie konczy. Nic sie nie dzieje. Zasoby: -25%. Kontrola: ZERO.',
+                            logicLoss: 0,
+                            resourcesLoss: 25,
+                            absurdGain: 15,
+                            dopamineGain: 5
+                        }
+                    },
+                    {
+                        letter: 'C',
+                        text: '[BARBARA MODE] Wtargnac o 2:30. Wlaczyc swiatla. Wyzywac gosci od wlamywaczy. Zadac natychmiastowych przeprosin.',
+                        type: 'escalation',
+                        result: {
+                            title: 'D O M I N A C J A',
+                            text: 'TERYTORIUM PRZEJETE. Goscie w szoku - SWIADKOWIE WYELIMINOWANI PSYCHICZNIE. Syn przeprasza (odruch). Synowa: zlamana. To TWOJ dom. Zawsze byl. Poziom zaliczony.',
+                            logicLoss: 30,
+                            resourcesLoss: 0,
+                            absurdGain: 40,
+                            dopamineGain: 50
+                        }
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "SZUSZKI",
+                situation: `LOKALIZACJA: Sad Rejonowy. GODZINA: 11:00.
+
+Mediacja w sprawie konfliktu rodzinnego. Sedzia proponuje ugode.
+Syn wnosi o zakaz zblizania sie po incydentach z poziomu 1 i 2.
+
+Masz 60 sekund na przedstawienie SWOICH zadan.
+Na stole: dokumenty, protokoly, wymowka prokuratora.
+
+WYBIERZ PROCEDURE:`,
+                choices: [
+                    {
+                        letter: 'A',
+                        text: 'Zadac wzajemnego zakazu zblizania. Przedstawic dowody. Argumentowac logicznie.',
+                        type: 'logical',
+                        result: {
+                            title: 'WNIOSEK ODDALONY',
+                            text: 'Sad uznaje: KONFLIKT OBUSTRONNY. Obie strony winne. Zero satysfakcji. Logika nie dziala w tym wymiarze. Logika: -25%. System jest immunizowany na fakty.',
+                            logicLoss: 25,
+                            resourcesLoss: 0,
+                            absurdGain: 0,
+                            dopamineGain: 0
+                        }
+                    },
+                    {
+                        letter: 'B',
+                        text: 'Przyjac ugode zaproponowana przez sad. Zakonczyc sprawe.',
+                        type: 'passive',
+                        result: {
+                            title: 'KAPITULACJA',
+                            text: 'Ugoda podpisana. Ale w jakiej formie? Neutralnej. BEZ DOMINACJI. Zasoby: -20%. Emocjonalnie: PUSTKA.',
+                            logicLoss: 0,
+                            resourcesLoss: 20,
+                            absurdGain: 5,
+                            dopamineGain: 0
+                        }
+                    },
+                    {
+                        letter: 'C',
+                        text: '[BARBARA MODE] Zadac PRAWA DO ZBIERANIA SZYSZEK w lesie nalezacym do syna. To jedyne zadanie. Nic wiecej.',
+                        type: 'escalation',
+                        result: {
+                            title: 'D O M I N A C J A   A B S O L U T N A',
+                            text: 'SAD W SZOKU. Protokolant przerywa pisanie. Prokurator: "Slucham?!". ALE WNIOSEK JEST LEGALNY. Syn upokorzony publicznie absurdem. Las = TWOJ. SZYSZKI = TWOJE. GRA WYGRANA.',
+                            logicLoss: 40,
+                            resourcesLoss: 0,
+                            absurdGain: 100,
+                            dopamineGain: 100
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // Render Functions
+        function renderStartScreen() {
+            const content = document.getElementById('main-content');
+            content.innerHTML = `
+                <div class="start-screen">
+                    <div class="logo">
+    ╔═══════════════════════════════════════╗
+    ║                                       ║
+    ║   S Y M U L A T O R                   ║
+    ║       A S Y M E T R I I               ║
+    ║                                       ║
+    ║   >> Procedura 2026 <<                ║
+    ║                                       ║
+    ╚═══════════════════════════════════════╝
+                    </div>
+                    <div class="warning">
+                        UWAGA: Ten program symuluje sytuacje, w ktorych<br>
+                        logika i prawo NIE DZIALAJA zgodnie z oczekiwaniami.<br>
+                        Postepowanie racjonalne BEDZIE karane.<br><br>
+                        Czy jestes gotow/a na procedure?
+                    </div>
+                    <button class="start-btn" onclick="startGame()">
+                        [ ROZPOCZNIJ ]
+                    </button>
+                </div>
+            `;
+            document.getElementById('stats-bar').classList.add('hidden');
+        }
+
+        function renderLevel(levelIndex) {
+            const level = levels[levelIndex];
+            const content = document.getElementById('main-content');
+
+            document.getElementById('stats-bar').classList.remove('hidden');
+            updateStats();
+
+            content.innerHTML = `
+                <div class="level-indicator">
+                    SPRAWA NR ${level.id}/3 | KOD: ${level.title} | STATUS: OCZEKUJE NA DECYZJE
+                </div>
+                <div class="situation-title">:: ${level.title} ::</div>
+                <div class="situation-desc">${level.situation.replace(/\n/g, '<br>')}</div>
+                <div class="choices">
+                    ${level.choices.map((choice, index) => `
+                        <button class="choice-btn" onclick="makeChoice(${levelIndex}, ${index})">
+                            <span class="choice-letter">[${choice.letter}]</span>${choice.text}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderResult(levelIndex, choiceIndex) {
+            const level = levels[levelIndex];
+            const choice = level.choices[choiceIndex];
+            const result = choice.result;
+            const content = document.getElementById('main-content');
+
+            let resultClass = 'failure';
+            if (choice.type === 'escalation') resultClass = 'success';
+            if (choice.type === 'passive') resultClass = 'neutral';
+
+            content.innerHTML = `
+                <div class="level-indicator">
+                    SPRAWA NR ${level.id}/3 | KOD: ${level.title} | STATUS: ROZSTRZYGNIETA
+                </div>
+                <div class="situation-title">:: WYNIK PROCEDURY ::</div>
+                <div class="result-box ${resultClass}">
+                    <div class="result-title">${result.title}</div>
+                    <div class="result-text">${result.text}</div>
+                </div>
+                <div style="text-align: center;">
+                    <button class="continue-btn" onclick="continueGame()">
+                        [ KONTYNUUJ >> ]
+                    </button>
+                </div>
+            `;
+
+            // Apply state changes
+            gameState.logic = Math.max(0, gameState.logic - result.logicLoss);
+            gameState.resources = Math.max(0, gameState.resources - result.resourcesLoss);
+            gameState.absurd += result.absurdGain;
+            gameState.dopamine += result.dopamineGain;
+
+            updateStats();
+
+            // Play appropriate sound
+            if (choice.type === 'escalation') {
+                playSuccessBeep();
+            } else if (choice.type === 'passive') {
+                playNeutralBeep();
+            } else {
+                playFailureBeep();
+            }
+        }
+
+        function renderEndScreen() {
+            const content = document.getElementById('main-content');
+            document.getElementById('stats-bar').classList.add('hidden');
+
+            content.innerHTML = `
+                <div class="end-screen">
+                    <h2>:: RAPORT KONCOWY ::</h2>
+                    <div class="final-report">
+                        <div class="report-line">
+                            <span class="label">LOGIKA:</span>
+                            <span class="value critical">${gameState.logic}% [BLAD KRYTYCZNY]</span>
+                        </div>
+                        <div class="report-line">
+                            <span class="label">ABSURD:</span>
+                            <span class="value high">${gameState.absurd}% [PRZEKROCZONO SKALE]</span>
+                        </div>
+                        <div class="report-line">
+                            <span class="label">DOPAMINA:</span>
+                            <span class="value high">${gameState.dopamine}% [UZALEZNIENIE]</span>
+                        </div>
+                        <div class="report-line">
+                            <span class="label">ZASOBY:</span>
+                            <span class="value">${gameState.resources}% [NIEISTOTNE]</span>
+                        </div>
+                        <div class="report-line">
+                            <span class="label">SZYSZKI:</span>
+                            <span class="value high">TWOJE</span>
+                        </div>
+                    </div>
+                    <div class="final-message">
+                        > ANALIZA ZAKONCZONA<br><br>
+                        Wygralasm niszczac wszystko wokol siebie.<br>
+                        System prawny: ZDEZORIENTOWANY<br>
+                        Rodzina: ROZBITA<br>
+                        Logika: NIE DOTYCZY<br><br>
+                        Ale szyszki sa Twoje.<br>
+                        I zawsze beda.<br><br>
+                        <span class="glitch">W I T A J   W   R O K U   2 0 2 6</span>
+                    </div>
+                    <button class="continue-btn" onclick="resetGame()" style="margin-top: 20px;">
+                        [ NOWA SYMULACJA ]
+                    </button>
+                </div>
+            `;
+
+            // Victory fanfare
+            setTimeout(() => playBeep(440, 100), 0);
+            setTimeout(() => playBeep(550, 100), 150);
+            setTimeout(() => playBeep(660, 100), 300);
+            setTimeout(() => playBeep(880, 300), 450);
+        }
+
+        function updateStats() {
+            const logicStat = document.getElementById('logic-stat');
+            const resourcesStat = document.getElementById('resources-stat');
+            const statusStat = document.getElementById('status-stat');
+
+            logicStat.textContent = gameState.logic + '%';
+            resourcesStat.textContent = gameState.resources + '%';
+
+            if (gameState.logic <= 25) {
+                logicStat.classList.add('critical');
+                statusStat.textContent = 'KRYTYCZNY';
+                statusStat.classList.add('critical');
+            } else if (gameState.logic <= 50) {
+                statusStat.textContent = 'NIESTABILNY';
+            }
+
+            if (gameState.resources <= 30) {
+                resourcesStat.classList.add('critical');
+            }
+        }
+
+        // Game Logic
+        function startGame() {
+            playBeep(660, 100);
+            gameState.logic = 100;
+            gameState.absurd = 0;
+            gameState.dopamine = 0;
+            gameState.resources = 100;
+            gameState.currentLevel = 0;
+            gameState.showingResult = false;
+            renderLevel(0);
+        }
+
+        function makeChoice(levelIndex, choiceIndex) {
+            playBeep(440, 50);
+            gameState.showingResult = true;
+            renderResult(levelIndex, choiceIndex);
+        }
+
+        function continueGame() {
+            playBeep(550, 50);
+            gameState.currentLevel++;
+            gameState.showingResult = false;
+
+            if (gameState.currentLevel >= levels.length) {
+                renderEndScreen();
+            } else {
+                renderLevel(gameState.currentLevel);
+            }
+        }
+
+        function resetGame() {
+            playBeep(330, 100);
+            renderStartScreen();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStartScreen();
+        });
+    </script>
+</body>
+</html>
